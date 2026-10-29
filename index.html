@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <title>Master — Engenharia aplicada em Segurança Eletrônica e Sistemas Solares</title>
+  <meta name="description" content="Projetos de segurança eletrônica e sistemas solares com assinatura de engenheiros. Atendemos distribuidoras, integradores e clientes finais em todo o Brasil." />
+
+  <!-- Open Graph -->
+  <meta property="og:site_name" content="Master" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.masterss.com.br/" />
+  <meta property="og:title" content="Master — Engenharia aplicada em Segurança Eletrônica e Sistemas Solares" />
+  <meta property="og:description" content="Projetos técnicos com assinatura de engenheiros em Soluções em Segurança e Sistemas Solares." />
+  <meta property="og:image" content="https://www.masterss.com.br/imagens/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Master — Engenharia aplicada em Segurança Eletrônica e Sistemas Solares" />
+  <meta name="twitter:description" content="Projetos técnicos com assinatura de engenheiros." />
+  <meta name="twitter:image" content="https://www.masterss.com.br/imagens/og-cover.jpg" />
+
+  <link rel="icon" type="image/png" href="imagens/logo-sem-fundo.png" />
+
+  <!-- Fontes técnicas: IBM Plex Sans (corpo, legível, sem personalidade "artística") + IBM Plex Mono para números -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          // Paleta corporativa técnica
+          'aco-900': '#0A0E1A',   // quase preto - base de fundo
+          'aco-800': '#0F1623',   // superfícies escuras
+          'aco-700': '#1A2332',   // cards escuros
+          'aco-600': '#2A3444',   // bordas em superfícies escuras
+          'aco-500': '#3D4A5F',   // texto secundário em dark
+          'aco-400': '#6B7A91',   // texto terciário
+          'aco-300': '#A3AFC2',   // texto em dark
+          'aco-200': '#D5DBE4',
+          'aco-100': '#EEF1F5',   // base claro
+          'aco-50':  '#F7F9FB',
+
+          // Azul institucional (segurança)
+          'blue-brand': '#1E6BC6',
+          'blue-light': '#4A90D9',
+          'blue-dark':  '#154A8B',
+
+          // Verde institucional (solar) - mais sóbrio que antes
+          'green-brand': '#2E8B57',
+          'green-light': '#3FA76A',
+          'green-dark':  '#206341',
+
+          'whats': '#25D366',
+        },
+        fontFamily: {
+          'sans': ['"IBM Plex Sans"', 'sans-serif'],
+          'mono': ['"IBM Plex Mono"', 'monospace'],
+        },
+      }},
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      color: #D5DBE4;
+      background: #0A0E1A;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4 { font-family: 'IBM Plex Sans', sans-serif; letter-spacing: -0.02em; font-weight: 600; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .menu-blur { backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px); }
+
+    /* Grid técnico sutil no fundo do hero */
+    .tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Linhas de scan sutis */
+    .scan-lines {
+      background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(255,255,255,0.008) 2px,
+        rgba(255,255,255,0.008) 4px
+      );
+    }
+
+    /* Marcador vertical característico (barra lateral de destaque) */
+    .accent-bar {
+      position: relative;
+    }
+    .accent-bar::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.3em;
+      bottom: 0.3em;
+      width: 3px;
+      background: #1E6BC6;
+    }
+
+    /* Pulse do botão flutuante */
+    .pulse-ring::before {
+      content: ''; position: absolute; inset: -6px;
+      border-radius: 9999px;
+      background: rgba(37, 211, 102, 0.4);
+      animation: pulseRing 2s ease-out infinite;
+      z-index: -1;
+    }
+    @keyframes pulseRing {
+      0%   { transform: scale(0.95); opacity: 0.7; }
+      100% { transform: scale(1.4);  opacity: 0;   }
+    }
+
+    /* Mobile menu */
+    .mobile-menu { max-height: 0; overflow: hidden; transition: max-height 400ms ease; }
+    .mobile-menu.open { max-height: 520px; }
+    .hamburger span { transition: all 300ms ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Hover das setas em cards de serviço */
+    .card-service .arrow-indicator { transition: transform 300ms ease; }
+    .card-service:hover .arrow-indicator { transform: translateX(6px); }
+
+    /* ====== GRID EDITORIAL (Portfólio de Agência) ====== */
+    .galeria-editorial {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    /* Em mobile (padrão): tudo 1 coluna por 2 — simples */
+    .galeria-editorial > .gallery-item {
+      aspect-ratio: 1 / 1;
+    }
+
+    /* ===== Desktop (≥ 1024px): layout editorial completo ===== */
+    @media (min-width: 1024px) {
+      .galeria-editorial {
+        grid-template-columns: repeat(4, 1fr);
+        grid-auto-rows: 200px;
+        gap: 14px;
+      }
+
+      /* Card 1: CCO — quadrado pequeno (col 1, row 1-2 → quadrado alto) */
+      .galeria-editorial > .gallery-item:nth-child(1) {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        aspect-ratio: auto;
+      }
+
+      /* Card 2: FORENSE — wide à direita (col 3-4, row 1 → wide) */
+      .galeria-editorial > .gallery-item:nth-child(2) {
+        grid-column: 3 / span 2;
+        grid-row: 1;
+        aspect-ratio: auto;
+      }
+
+      /* Card 3: NEMA — quadrado (col 2, row 1) */
+      .galeria-editorial > .gallery-item:nth-child(3) {
+        grid-column: 2;
+        grid-row: 1;
+        aspect-ratio: auto;
+      }
+
+      /* Card 4: TREIN — wide meio (col 2-3, row 2) */
+      .galeria-editorial > .gallery-item:nth-child(4) {
+        grid-column: 2 / span 2;
+        grid-row: 2;
+        aspect-ratio: auto;
+      }
+
+      /* Card 5: CARREG — quadrado (col 4, row 2) */
+      .galeria-editorial > .gallery-item:nth-child(5) {
+        grid-column: 4;
+        grid-row: 2;
+        aspect-ratio: auto;
+      }
+
+      /* Card 6: OFFGRID — quadrado (col 1, row 3) */
+      .galeria-editorial > .gallery-item:nth-child(6) {
+        grid-column: 1;
+        grid-row: 3;
+        aspect-ratio: auto;
+      }
+
+      /* Card 7: ONGRID — quadrado (col 2, row 3) */
+      .galeria-editorial > .gallery-item:nth-child(7) {
+        grid-column: 2;
+        grid-row: 3;
+        aspect-ratio: auto;
+      }
+
+      /* Card 8: USINA — big wide final (col 3-4, row 3) */
+      .galeria-editorial > .gallery-item:nth-child(8) {
+        grid-column: 3 / span 2;
+        grid-row: 3;
+        aspect-ratio: auto;
+      }
+    }
+
+    /* ====== GALERIA DE CARDS (base) ====== */
+    .gallery-item {
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+      /* Borda sutil que aparece só no hover */
+      box-shadow: inset 0 0 0 0px rgba(74, 144, 217, 0);
+      transition: box-shadow 400ms ease, transform 300ms ease;
+    }
+    .gallery-item img {
+      transition: transform 600ms ease, filter 400ms ease;
+    }
+    .gallery-item:hover {
+      box-shadow: inset 0 0 0 2px rgba(74, 144, 217, 0.8);
+      transform: translateY(-2px);
+    }
+    .gallery-item:hover img {
+      transform: scale(1.08);
+      filter: brightness(0.65);
+    }
+
+    /* Overlay escuro no hover (gradient que escurece a imagem para destacar o ícone) */
+    .gallery-item::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(10,14,26,0.45) 0%, rgba(10,14,26,0.15) 70%);
+      opacity: 0;
+      transition: opacity 400ms ease;
+      z-index: 15;
+      pointer-events: none;
+    }
+    .gallery-item:hover::before { opacity: 1; }
+
+    /* Ícone flutuante central (PLAY ou LUPA) */
+    .gallery-icon {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) scale(0.5);
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 350ms ease, transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 25;
+      pointer-events: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+    .gallery-item:hover .gallery-icon {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .gallery-icon svg {
+      width: 26px;
+      height: 26px;
+      color: #1E6BC6;
+    }
+    /* Ícone PLAY: triângulo deslocado 2px pra direita (compensação visual) */
+    .gallery-icon.play svg { margin-left: 3px; }
+
+    /* Label (categoria + nome) na parte inferior — SEMPRE por cima do overlay */
+    .gallery-item .label {
+      position: absolute; left: 0; bottom: 0; right: 0;
+      padding: 18px 20px;
+      background: linear-gradient(to top, rgba(10,14,26,0.95) 0%, rgba(10,14,26,0.6) 60%, transparent 100%);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 350ms ease, transform 350ms ease;
+      z-index: 20;
+    }
+    .gallery-item:hover .label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Badge discreto no CANTO SUPERIOR DIREITO indicando que o card tem vídeo (visível sempre, sutil) */
+    .gallery-item[data-video]::after {
+      content: '';
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4A90D9;
+      box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.25), 0 0 12px rgba(74, 144, 217, 0.6);
+      animation: badge-pulse 2.4s ease-in-out infinite;
+      z-index: 22;
+      pointer-events: none;
+    }
+    @keyframes badge-pulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.25), 0 0 12px rgba(74, 144, 217, 0.6); }
+      50%      { opacity: 0.7; box-shadow: 0 0 0 6px rgba(74, 144, 217, 0.08), 0 0 16px rgba(74, 144, 217, 0.4); }
+    }
+
+    /* Reveal em cascata — delay crescente por posição */
+    .gallery-item.cascade {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .gallery-item.cascade.visible { opacity: 1; transform: translateY(0); }
+    .gallery-item.cascade:nth-child(1) { transition-delay: 0ms; }
+    .gallery-item.cascade:nth-child(2) { transition-delay: 80ms; }
+    .gallery-item.cascade:nth-child(3) { transition-delay: 160ms; }
+    .gallery-item.cascade:nth-child(4) { transition-delay: 240ms; }
+    .gallery-item.cascade:nth-child(5) { transition-delay: 320ms; }
+    .gallery-item.cascade:nth-child(6) { transition-delay: 400ms; }
+    .gallery-item.cascade:nth-child(7) { transition-delay: 480ms; }
+    .gallery-item.cascade:nth-child(8) { transition-delay: 560ms; }
+
+    /* ====== PAINEL LATERAL (slide-in da direita) ====== */
+    .panel-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 14, 26, 0.75);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 400ms ease;
+    }
+    .panel-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .side-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: 100%;
+      max-width: 640px;
+      background: #0F1623;
+      border-left: 1px solid #2A3444;
+      z-index: 100;
+      transform: translateX(100%);
+      transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1);
+      overflow-y: auto;
+      box-shadow: -20px 0 60px -10px rgba(0, 0, 0, 0.6);
+    }
+    .side-panel.open { transform: translateX(0); }
+
+    .side-panel-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #fff;
+      width: 42px;
+      height: 42px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 200ms, transform 200ms;
+      z-index: 10;
+    }
+    .side-panel-close:hover {
+      background: #1E6BC6;
+      transform: rotate(90deg);
+    }
+
+    .side-panel-media {
+      width: 100%;
+      background: #0A0E1A;
+    }
+    .side-panel-img {
+      width: 100%;
+      aspect-ratio: 16/10;
+      object-fit: cover;
+      display: block;
+    }
+    .side-panel-video {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: contain;  /* mantém o vídeo inteiro, sem cortar */
+      display: block;
+      background: #000;
+      /* Impede seleção/arrastar */
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Bullets dentro do painel */
+    .panel-bullets li {
+      position: relative;
+      padding-left: 1.4em;
+      margin-bottom: 0.6em;
+      font-size: 0.9rem;
+      color: #D5DBE4;
+      line-height: 1.5;
+    }
+    .panel-bullets li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.75em;
+      width: 10px;
+      height: 1px;
+      background: #4A90D9;
+    }
+    .panel-bullets.green li::before { background: #3FA76A; }
+
+    /* Scroll travado quando painel aberto */
+    body.panel-open { overflow: hidden; }
+
+    /* ========== HERO LOTTIE ========== */
+    /* Lottie carrega sua própria animação pelo JS — sem CSS adicional necessário */
+
+    /* Lightbox (mantido pra compatibilidade, se precisar) */
+    .lightbox { position: fixed; inset: 0; background: rgba(10,14,26,0.97); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 4rem 1rem; }
+    .lightbox.open { display: flex; }
+    .lightbox-img { max-width: 90vw; max-height: 85vh; object-fit: contain; }
+    .lightbox-btn { position: absolute; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #fff; width: 48px; height: 48px; border-radius: 4px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 200ms; }
+    .lightbox-btn:hover { background: #1E6BC6; }
+    .lightbox-close { top: 1.25rem; right: 1.25rem; }
+    .lightbox-prev { left: 1.25rem; top: 50%; transform: translateY(-50%); }
+    .lightbox-next { right: 1.25rem; top: 50%; transform: translateY(-50%); }
+
+    /* ========== CONTAINER LOTTIE ========== */
+    .lottie-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lottie-container svg {
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
+    }
+  </style>
+
+  <!-- Lottie Web (biblioteca oficial via CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+</head>
+
+<body class="bg-aco-900">
+
+  <!-- =========================================================
+       MENU FIXO
+       ========================================================= -->
+  <header class="fixed top-0 left-0 right-0 z-50 menu-blur bg-aco-900/85 border-b border-aco-700/60">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+
+      <!-- Logo + nome -->
+      <a href="#hero" class="flex items-center gap-2 sm:gap-3 group" aria-label="Master">
+        <img src="imagens/logo-sem-fundo.png" alt="Master" class="h-8 sm:h-10 md:h-12 w-auto filter brightness-110"/>
+        <div class="hidden sm:block leading-tight">
+          <div class="font-sans text-base md:text-lg font-bold text-white tracking-tight">MASTER</div>
+          <div class="mono text-[9px] md:text-[10px] font-medium text-aco-300 tracking-[0.2em] -mt-0.5">ENGENHARIA APLICADA</div>
+        </div>
+      </a>
+
+      <!-- Menu -->
+      <ul class="hidden lg:flex items-center gap-7">
+        <li><a href="#hero"          class="text-aco-100 text-sm font-medium hover:text-blue-light transition-colors">Início</a></li>
+        <li><a href="#empresa"       class="text-aco-100 text-sm font-medium hover:text-blue-light transition-colors">A Empresa</a></li>
+        <li><a href="seguranca.html" class="text-aco-100 text-sm font-medium hover:text-blue-light transition-colors">Soluções em Segurança</a></li>
+        <li><a href="solar.html"     class="text-aco-100 text-sm font-medium hover:text-blue-light transition-colors">Sistemas Solares</a></li>
+        <li><a href="#projetos"      class="text-aco-100 text-sm font-medium hover:text-blue-light transition-colors">Projetos</a></li>
+        <li><a href="#contato"       class="text-aco-100 text-sm font-medium hover:text-blue-light transition-colors">Contato</a></li>
+      </ul>
+
+      <!-- Seletor de idioma (bandeira dos EUA = versão em inglês) -->
+      <a href="en/index.html"
+         class="hidden lg:flex items-center justify-center w-9 h-9 rounded border border-aco-600 hover:border-blue-light transition-colors mr-2"
+         aria-label="View English version" title="English">
+        <!-- Bandeira dos EUA estilizada -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="14" viewBox="0 0 20 14">
+          <rect width="20" height="14" fill="#B22234" rx="1"/>
+          <path d="M0 1.5h20M0 3.5h20M0 5.5h20M0 7.5h20M0 9.5h20M0 11.5h20" stroke="#fff" stroke-width="1"/>
+          <rect width="9" height="7.5" fill="#3C3B6E"/>
+        </svg>
+      </a>
+
+      <!-- CTA desktop -->
+      <a href="https://wa.me/5548998370848?text=Olá!%20Vim%20pelo%20site%20Master."
+         target="_blank" rel="noopener"
+         class="hidden lg:inline-flex items-center gap-2 bg-blue-brand hover:bg-blue-dark text-white text-sm font-semibold px-5 py-2.5 rounded transition-all duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Falar com especialista
+      </a>
+
+      <!-- Mobile hamburger -->
+      <button id="hamburger" class="lg:hidden hamburger flex flex-col justify-center items-center w-10 h-10 gap-1.5" aria-label="Menu">
+        <span class="w-6 h-0.5 bg-aco-100"></span>
+        <span class="w-6 h-0.5 bg-aco-100"></span>
+        <span class="w-6 h-0.5 bg-aco-100"></span>
+      </button>
+    </nav>
+
+    <div id="mobileMenu" class="mobile-menu lg:hidden bg-aco-800 border-t border-aco-700">
+      <ul class="flex flex-col px-6 py-4 gap-1">
+        <li><a href="#hero"          class="block py-3 text-aco-100 font-medium border-b border-aco-700">Início</a></li>
+        <li><a href="#empresa"       class="block py-3 text-aco-100 font-medium border-b border-aco-700">A Empresa</a></li>
+        <li><a href="seguranca.html" class="block py-3 text-aco-100 font-medium border-b border-aco-700">Soluções em Segurança</a></li>
+        <li><a href="solar.html"     class="block py-3 text-aco-100 font-medium border-b border-aco-700">Sistemas Solares</a></li>
+        <li><a href="#projetos"      class="block py-3 text-aco-100 font-medium border-b border-aco-700">Projetos</a></li>
+        <li><a href="#contato"       class="block py-3 text-aco-100 font-medium border-b border-aco-700">Contato</a></li>
+        <li class="pt-3">
+          <a href="https://wa.me/5548998370848" target="_blank" rel="noopener"
+             class="flex items-center justify-center gap-2 bg-blue-brand text-white font-semibold px-5 py-3 rounded">
+            Falar no WhatsApp
+          </a>
+        </li>
+        <!-- Seletor de idioma no menu mobile -->
+        <li class="pt-2">
+          <a href="en/index.html"
+             class="flex items-center justify-center gap-2 text-aco-300 text-sm py-2 border border-aco-700 rounded">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="14" viewBox="0 0 20 14">
+              <rect width="20" height="14" fill="#B22234" rx="1"/>
+              <path d="M0 1.5h20M0 3.5h20M0 5.5h20M0 7.5h20M0 9.5h20M0 11.5h20" stroke="#fff" stroke-width="1"/>
+              <rect width="9" height="7.5" fill="#3C3B6E"/>
+            </svg>
+            English version
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO — Fundo escuro, denso, com stats
+       ========================================================= -->
+  <section id="hero" class="relative lg:min-h-screen pt-20 flex items-center overflow-hidden bg-aco-900">
+
+    <!-- Grid técnico -->
+    <div class="absolute inset-0 tech-grid pointer-events-none"></div>
+    <div class="absolute inset-0 scan-lines pointer-events-none"></div>
+
+    <!-- Gradiente radial sutil azul (não polui, só dá profundidade) -->
+    <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-blue-brand/8 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-green-brand/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 py-10 sm:py-14 lg:py-16">
+
+      <!-- 2 colunas: texto + animação -->
+      <div class="grid lg:grid-cols-5 gap-8 md:gap-10 lg:gap-16 items-center mb-10 md:mb-14 lg:mb-16">
+
+        <!-- COLUNA ESQUERDA: texto + CTAs -->
+        <div class="lg:col-span-3 order-1">
+
+          <!-- Marcador superior -->
+          <div class="reveal mb-6 md:mb-8 flex items-center gap-3">
+            <div class="h-px w-10 md:w-12 bg-blue-brand"></div>
+            <span class="mono text-[10px] sm:text-xs text-blue-light tracking-[0.2em] sm:tracking-[0.3em] uppercase">Engenharia Aplicada · desde 2011</span>
+          </div>
+
+          <!-- Título principal -->
+          <h1 class="reveal font-sans text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.1] mb-5 md:mb-6 tracking-tight">
+            Projetos técnicos<br class="hidden md:inline"/>
+            em <span class="text-blue-light">Segurança Eletrônica</span><br class="hidden md:inline"/>
+            e <span class="text-green-light">Sistemas Solares</span>.
+          </h1>
+
+          <p class="reveal text-base sm:text-lg md:text-xl text-aco-300 max-w-2xl mb-8 md:mb-10 leading-relaxed">
+            Especificação, dimensionamento e entrega com assinatura de engenheiros habilitados. Atendemos distribuidoras, integradores e clientes finais em todo o Brasil, com sede em Santa Catarina.
+          </p>
+
+          <!-- CTAs -->
+          <div class="reveal flex flex-col sm:flex-row gap-3">
+            <a href="seguranca.html"
+               class="inline-flex items-center justify-between gap-4 sm:gap-6 bg-blue-brand hover:bg-blue-dark text-white font-semibold px-5 sm:px-6 py-3.5 sm:py-4 rounded transition-all duration-300 w-full sm:w-auto sm:min-w-[260px]">
+              <span class="text-sm sm:text-base">Soluções em Segurança</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="solar.html"
+               class="inline-flex items-center justify-between gap-4 sm:gap-6 bg-transparent border border-aco-500 hover:border-green-light hover:bg-green-brand/10 text-white font-semibold px-5 sm:px-6 py-3.5 sm:py-4 rounded transition-all duration-300 w-full sm:w-auto sm:min-w-[260px]">
+              <span class="text-sm sm:text-base">Sistemas Solares</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- COLUNA DIREITA: Blueprint Industrial Integrado — mobile reduzido, desktop pleno -->
+        <div class="lg:col-span-2 order-2">
+          <div id="hero-anim-index" class="relative w-full max-w-[280px] sm:max-w-[380px] md:max-w-[460px] lg:max-w-[560px] mx-auto" style="aspect-ratio: 6 / 5;">
+
+            <!-- Moldura externa estilo "prancheta de projeto executivo" -->
+            <div class="absolute inset-0 border border-aco-600 rounded bg-aco-800/40 backdrop-blur-sm overflow-hidden">
+
+              <!-- Cabeçalho técnico -->
+              <div class="absolute top-0 left-0 right-0 flex items-center justify-between px-4 py-2.5 border-b border-aco-700 bg-aco-900/60 z-20">
+                <div class="flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#4A90D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+                  </svg>
+                  <span class="mono text-[9px] text-aco-300 tracking-[0.2em] uppercase">Projeto Integrado · Industrial/Residencial</span>
+                </div>
+              </div>
+
+              <!-- Lottie: animação carregada do JSON externo -->
+              <div id="lottie-hero-index" class="absolute inset-0 lottie-container" style="padding-top: 40px; padding-bottom: 36px;"></div>
+
+              <!-- Rodapé técnico -->
+              <div class="absolute bottom-0 left-0 right-0 flex items-center justify-center px-4 py-2 border-t border-aco-700 bg-aco-900/80 z-10">
+                <div class="flex items-center gap-3">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-light anim-blink"></span>
+                    <span class="mono text-[9px] text-aco-300 tracking-wider uppercase">Sistemas de Segurança</span>
+                  </div>
+                  <span class="mono text-[9px] text-aco-500">·</span>
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-green-light"></span>
+                    <span class="mono text-[9px] text-aco-300 tracking-wider uppercase">Eficiência Energética</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div> <!-- /grid 2 colunas (texto + animação) -->
+
+      <!-- Barra de estatísticas (dense info — largura total abaixo das 2 colunas) -->
+      <!-- TROCAR: valores realistas da operação. Comentários indicam onde ajustar. -->
+      <div class="reveal grid grid-cols-2 md:grid-cols-4 gap-px bg-aco-700 border border-aco-700 rounded overflow-hidden">
+        <div class="bg-aco-800 p-3 sm:p-4 md:p-5 min-w-0">
+          <div class="mono text-[9px] sm:text-[10px] text-aco-400 tracking-[0.15em] sm:tracking-[0.2em] uppercase mb-1.5 sm:mb-2 truncate">Anos de atuação</div>
+          <div class="font-sans text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-white">15<span class="text-blue-light">+</span></div>
+        </div>
+        <div class="bg-aco-800 p-3 sm:p-4 md:p-5 min-w-0">
+          <div class="mono text-[9px] sm:text-[10px] text-aco-400 tracking-[0.15em] sm:tracking-[0.2em] uppercase mb-1.5 sm:mb-2 truncate">Sucessos</div>
+          <div class="font-sans text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-white">Entregues<span class="text-blue-light">.</span></div>
+        </div>
+        <div class="bg-aco-800 p-3 sm:p-4 md:p-5 min-w-0">
+          <div class="mono text-[9px] sm:text-[10px] text-aco-400 tracking-[0.15em] sm:tracking-[0.2em] uppercase mb-1.5 sm:mb-2 truncate">Estados</div>
+          <div class="font-sans text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-white">PR/SC/RS<span class="text-aco-400 text-sm sm:text-base md:text-lg lg:text-xl block sm:inline"> + Brasil</span></div>
+        </div>
+        <div class="bg-aco-800 p-3 sm:p-4 md:p-5 min-w-0">
+          <div class="mono text-[9px] sm:text-[10px] text-aco-400 tracking-[0.15em] sm:tracking-[0.2em] uppercase mb-1.5 sm:mb-2 truncate">Certificações</div>
+          <div class="font-sans text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-white">Multi<span class="text-blue-light">·</span><span class="text-sm sm:text-base md:text-lg lg:text-xl block sm:inline">Fabricantes</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       A EMPRESA
+       ========================================================= -->
+  <section id="empresa" class="py-14 sm:py-20 lg:py-24 bg-aco-800 border-y border-aco-700">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Header de seção -->
+      <div class="reveal mb-10 md:mb-14">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="h-px w-8 md:w-10 bg-blue-brand"></div>
+            <span class="mono text-[10px] sm:text-xs text-blue-light tracking-[0.2em] sm:tracking-[0.3em] uppercase">A Empresa</span>
+          </div>
+          <h2 class="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight max-w-3xl">
+            Dois segmentos técnicos sob a mesma assinatura de engenharia.
+          </h2>
+      </div>
+
+      <!-- Grid denso: texto + highlights -->
+      <div class="grid lg:grid-cols-3 gap-8 md:gap-10 lg:gap-14">
+
+        <!-- Coluna 1: Quem somos -->
+        <div class="reveal lg:col-span-2 space-y-5 md:space-y-6 text-aco-300 text-sm sm:text-base leading-relaxed">
+          <p class="accent-bar pl-5 text-base sm:text-lg text-aco-100">
+            A <strong class="text-white">Master</strong> atua em duas frentes técnicas complementares: <strong class="text-blue-light">Soluções em Segurança Eletrônica</strong> para distribuidoras, integradores e clientes finais de médio e grande porte, e <strong class="text-green-light">Sistemas Solares</strong> On-Grid e Off-Grid dimensionados sob demanda real para residências e empresas.
+          </p>
+          <p>
+            Em ambas as frentes, trabalhamos com profissionais certificados pelos principais fabricantes do setor e com engenheiros habilitados responsáveis pela assinatura dos projetos civis e elétricos. Isso significa que cada entrega passa por um processo técnico documentado, com ART (Anotação de Responsabilidade Técnica) emitida.
+          </p>
+          <p>
+            Nossa sede é em Santa Catarina, com atendimento recorrente na Região Sul e escala de operação em todo o Brasil para projetos de maior porte.
+          </p>
+        </div>
+
+        <!-- Coluna 2: Para quem (data card) -->
+        <div class="reveal bg-aco-700 border border-aco-600 rounded">
+          <div class="p-6 border-b border-aco-600">
+            <div class="mono text-[10px] text-aco-400 tracking-[0.2em] uppercase mb-1">Diversos segmentos</div>
+            <h3 class="font-sans text-xl font-bold text-white">Para quem servimos</h3>
+          </div>
+          <ul class="divide-y divide-aco-600">
+            <li class="p-5 flex items-start gap-3">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-light shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M9 3v18"/></svg>
+              <div>
+                <div class="text-aco-100 text-sm font-semibold">Distribuidoras</div>
+                <div class="text-aco-400 text-xs mt-0.5">Segurança eletrônica, suporte técnico B2B</div>
+              </div>
+            </li>
+            <li class="p-5 flex items-start gap-3">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-light shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              <div>
+                <div class="text-aco-100 text-sm font-semibold">Integradores</div>
+                <div class="text-aco-400 text-xs mt-0.5">Especificação, registro, consultoria</div>
+              </div>
+            </li>
+            <li class="p-5 flex items-start gap-3">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-light shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
+              <div>
+                <div class="text-aco-100 text-sm font-semibold">Grande porte (B2B/B2C)</div>
+                <div class="text-aco-400 text-xs mt-0.5">Empresas e condomínios</div>
+              </div>
+            </li>
+            <li class="p-5 flex items-start gap-3">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-green-light shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <div>
+                <div class="text-aco-100 text-sm font-semibold">Residências</div>
+                <div class="text-aco-400 text-xs mt-0.5">Condomínios horizontais, projetos solares</div>
+              </div>
+            </li>
+            <li class="p-5 flex items-start gap-3">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-green-light shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9z"/></svg>
+              <div>
+                <div class="text-aco-100 text-sm font-semibold">Empresas de médio porte</div>
+                <div class="text-aco-400 text-xs mt-0.5">Microgeração, mobilidade elétrica</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SOLUÇÕES EM SEGURANÇA (seção de divisão)
+       ========================================================= -->
+  <section class="py-14 sm:py-20 lg:py-24 bg-aco-900 relative overflow-hidden">
+    <div class="absolute inset-0 tech-grid pointer-events-none opacity-50"></div>
+    <div class="absolute top-0 left-0 w-[500px] h-[500px] bg-blue-brand/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <!-- Header -->
+      <div class="reveal mb-10 md:mb-14">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="h-px w-8 md:w-10 bg-blue-brand"></div>
+            <span class="mono text-[10px] sm:text-xs text-blue-light tracking-[0.2em] sm:tracking-[0.3em] uppercase">Segurança Eletrônica</span>
+          </div>
+          <h2 class="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight max-w-3xl">
+            Soluções em Segurança
+          </h2>
+          <p class="text-aco-300 text-base sm:text-lg mt-4 sm:mt-5 max-w-2xl">
+            Projetos de segurança eletrônica de médio e grande porte, com CFTV avançado, consultoria de engenharia de aplicação e treinamentos técnicos in-company.
+          </p>
+      </div>
+
+      <!-- 3 serviços -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-px bg-aco-700 border border-aco-700 rounded overflow-hidden mb-8 md:mb-10">
+
+        <!-- Serviço 1: Consultoria -->
+        <a href="seguranca.html#consultoria" class="card-service group bg-aco-800 hover:bg-aco-700 p-5 sm:p-6 md:p-7 transition-colors duration-300 flex flex-col">
+          <div class="w-11 h-11 rounded bg-blue-brand/10 border border-blue-brand/30 flex items-center justify-center mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          </div>
+          <h3 class="font-sans text-lg sm:text-xl font-bold text-white mb-3 leading-tight">Consultoria de Engenharia de Aplicação</h3>
+          <p class="text-aco-300 text-sm leading-relaxed mb-6 flex-1">
+            Auxiliamos distribuidores e integradores a especificarem a solução correta no cliente final, com registro de projeto junto aos fabricantes para garantir margem e exclusividade.
+          </p>
+          <div class="arrow-indicator flex items-center gap-2 text-blue-light text-sm font-semibold">
+            Ver detalhes
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+        </a>
+
+        <!-- Serviço 2: CFTV Forense -->
+        <a href="seguranca.html#cftv" class="card-service group bg-aco-800 hover:bg-aco-700 p-5 sm:p-6 md:p-7 transition-colors duration-300 flex flex-col">
+          <div class="w-11 h-11 rounded bg-blue-brand/10 border border-blue-brand/30 flex items-center justify-center mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <h3 class="font-sans text-lg sm:text-xl font-bold text-white mb-3 leading-tight">CFTV Avançado com Recursos Forenses</h3>
+          <p class="text-aco-300 text-sm leading-relaxed mb-6 flex-1">
+            Transformamos sistemas tradicionais em ferramentas inteligentes com pesquisa por região de interesse e busca por texto informativo nas gravações.
+          </p>
+          <div class="arrow-indicator flex items-center gap-2 text-blue-light text-sm font-semibold">
+            Ver detalhes
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+        </a>
+
+        <!-- Serviço 3: Bootcamp -->
+        <a href="seguranca.html#bootcamp" class="card-service group bg-aco-800 hover:bg-aco-700 p-5 sm:p-6 md:p-7 transition-colors duration-300 flex flex-col">
+          <div class="w-11 h-11 rounded bg-blue-brand/10 border border-blue-brand/30 flex items-center justify-center mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <h3 class="font-sans text-lg sm:text-xl font-bold text-white mb-3 leading-tight">Bootcamp Técnico e Operacional</h3>
+          <p class="text-aco-300 text-sm leading-relaxed mb-6 flex-1">
+            Capacitamos sua equipe para ir além do básico: operadores ágeis no domínio do sistema e técnicos preparados para entregar e sustentar soluções complexas.
+          </p>
+          <div class="arrow-indicator flex items-center gap-2 text-blue-light text-sm font-semibold">
+            Ver detalhes
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- CTA secundário da divisão -->
+      <a href="seguranca.html"
+         class="reveal inline-flex items-center gap-3 text-blue-light hover:text-white font-semibold text-sm border-b border-blue-brand pb-1 transition-colors">
+        <span>Explorar Divisão de Segurança Eletrônica</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SISTEMAS SOLARES (seção de divisão)
+       ========================================================= -->
+  <section class="py-14 sm:py-20 lg:py-24 bg-aco-800 border-y border-aco-700 relative overflow-hidden">
+    <div class="absolute inset-0 tech-grid pointer-events-none opacity-50"></div>
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-green-brand/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <div class="reveal mb-10 md:mb-14">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="h-px w-8 md:w-10 bg-green-brand"></div>
+            <span class="mono text-[10px] sm:text-xs text-green-light tracking-[0.2em] sm:tracking-[0.3em] uppercase">Eficiência Energética</span>
+          </div>
+          <h2 class="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight max-w-3xl">
+            Sistemas Solares
+          </h2>
+          <p class="text-aco-300 text-base sm:text-lg mt-4 sm:mt-5 max-w-2xl">
+            Projetos completos de engenharia solar On-Grid e Off-Grid, dimensionados sob demanda real, com projeto civil e elétrico assinados por engenheiros habilitados.
+          </p>
+      </div>
+
+      <!-- 3 serviços -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-px bg-aco-700 border border-aco-700 rounded overflow-hidden mb-8 md:mb-10">
+
+        <a href="solar.html#on-grid" class="card-service group bg-aco-900 hover:bg-aco-700 p-5 sm:p-6 md:p-7 transition-colors duration-300 flex flex-col">
+          <div class="w-11 h-11 rounded bg-green-brand/10 border border-green-brand/30 flex items-center justify-center mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-green-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M4 10h16M4 15h16M10 4v16M15 4v16"/></svg>
+          </div>
+          <h3 class="font-sans text-lg sm:text-xl font-bold text-white mb-3 leading-tight">Energia Solar On-Grid</h3>
+          <p class="text-aco-300 text-sm leading-relaxed mb-6 flex-1">
+            Sistema conectado à rede que reduz a conta de luz e devolve o excedente à distribuidora como crédito. Para residências e empresas conectadas.
+          </p>
+          <div class="arrow-indicator flex items-center gap-2 text-green-light text-sm font-semibold">
+            Ver detalhes
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+        </a>
+
+        <a href="solar.html#off-grid" class="card-service group bg-aco-900 hover:bg-aco-700 p-5 sm:p-6 md:p-7 transition-colors duration-300 flex flex-col">
+          <div class="w-11 h-11 rounded bg-green-brand/10 border border-green-brand/30 flex items-center justify-center mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-green-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><rect x="2" y="8" width="20" height="8" rx="2"/><line x1="22" y1="12" x2="22.01" y2="12"/><line x1="6" y1="12" x2="18" y2="12"/></svg>
+          </div>
+          <h3 class="font-sans text-lg sm:text-xl font-bold text-white mb-3 leading-tight">Energia Solar Off-Grid</h3>
+          <p class="text-aco-300 text-sm leading-relaxed mb-6 flex-1">
+            Sistema autônomo com baterias, independente da rede. Para áreas rurais, sítios e locais sem acesso regular à distribuidora.
+          </p>
+          <div class="arrow-indicator flex items-center gap-2 text-green-light text-sm font-semibold">
+            Ver detalhes
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+        </a>
+
+        <a href="solar.html#mobilidade" class="card-service group bg-aco-900 hover:bg-aco-700 p-5 sm:p-6 md:p-7 transition-colors duration-300 flex flex-col">
+          <div class="w-11 h-11 rounded bg-green-brand/10 border border-green-brand/30 flex items-center justify-center mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-green-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <h3 class="font-sans text-lg sm:text-xl font-bold text-white mb-3 leading-tight">Mobilidade Elétrica</h3>
+          <p class="text-aco-300 text-sm leading-relaxed mb-6 flex-1">
+            Infraestrutura para recarga de veículos elétricos integrada ao sistema solar, resultando em custo marginal zero de recarga.
+          </p>
+          <div class="arrow-indicator flex items-center gap-2 text-green-light text-sm font-semibold">
+            Ver detalhes
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+        </a>
+
+      </div>
+
+      <a href="solar.html"
+         class="reveal inline-flex items-center gap-3 text-green-light hover:text-white font-semibold text-sm border-b border-green-brand pb-1 transition-colors">
+        <span>Explorar Divisão de Sistemas Solares</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       DIFERENCIAIS TÉCNICOS
+       ========================================================= -->
+  <section class="py-14 sm:py-20 lg:py-24 bg-aco-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="reveal mb-10 md:mb-14">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="h-px w-8 md:w-10 bg-blue-brand"></div>
+            <span class="mono text-[10px] sm:text-xs text-blue-light tracking-[0.2em] sm:tracking-[0.3em] uppercase">Diferenciais</span>
+          </div>
+          <h2 class="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight max-w-3xl">
+            Por que escolher a Master.
+          </h2>
+      </div>
+
+      <!-- Grid denso 2x3 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-aco-700 border border-aco-700 rounded overflow-hidden">
+
+        <article class="bg-aco-800 p-5 sm:p-6 md:p-7">
+          <h4 class="font-sans text-base sm:text-lg font-bold text-white mb-2 sm:mb-2.5">Profissionais Certificados</h4>
+          <p class="text-aco-300 text-sm leading-relaxed">Equipe com certificações dos principais fabricantes de segurança e sistemas fotovoltaicos do mercado.</p>
+        </article>
+
+        <article class="bg-aco-800 p-5 sm:p-6 md:p-7">
+          <h4 class="font-sans text-base sm:text-lg font-bold text-white mb-2 sm:mb-2.5">ART de Engenheiros</h4>
+          <p class="text-aco-300 text-sm leading-relaxed">Projetos civis e elétricos com Anotação de Responsabilidade Técnica emitida. Segurança jurídica desde a concepção.</p>
+        </article>
+
+        <article class="bg-aco-800 p-5 sm:p-6 md:p-7">
+          <h4 class="font-sans text-base sm:text-lg font-bold text-white mb-2 sm:mb-2.5">Registro Junto aos Fabricantes</h4>
+          <p class="text-aco-300 text-sm leading-relaxed">Protegemos a margem do integrador registrando o projeto junto ao fabricante para garantir exclusividade comercial.</p>
+        </article>
+
+        <article class="bg-aco-800 p-5 sm:p-6 md:p-7">
+          <h4 class="font-sans text-base sm:text-lg font-bold text-white mb-2 sm:mb-2.5">Dimensionamento Técnico Real</h4>
+          <p class="text-aco-300 text-sm leading-relaxed">Nada superdimensionado nem subdimensionado. Cada projeto é derivado da análise concreta do consumo e das características do local.</p>
+        </article>
+
+        <article class="bg-aco-800 p-5 sm:p-6 md:p-7">
+          <h4 class="font-sans text-base sm:text-lg font-bold text-white mb-2 sm:mb-2.5">Treinamento In-Company</h4>
+          <p class="text-aco-300 text-sm leading-relaxed">Capacitamos a equipe do cliente para operar e sustentar a solução. Entregamos sistema e autonomia.</p>
+        </article>
+
+        <article class="bg-aco-800 p-5 sm:p-6 md:p-7">
+          <h4 class="font-sans text-base sm:text-lg font-bold text-white mb-2 sm:mb-2.5">Escala Nacional</h4>
+          <p class="text-aco-300 text-sm leading-relaxed">Sede em Santa Catarina, operação em todo o território nacional para projetos de maior porte.</p>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PROJETOS (galeria densa)
+       ========================================================= -->
+  <section id="projetos" class="py-14 sm:py-20 lg:py-24 bg-aco-800 border-y border-aco-700">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="reveal mb-10 md:mb-14">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="h-px w-8 md:w-10 bg-blue-brand"></div>
+            <span class="mono text-[10px] sm:text-xs text-blue-light tracking-[0.2em] sm:tracking-[0.3em] uppercase">Projetos entregues</span>
+          </div>
+          <h2 class="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight max-w-3xl">
+            Portfólio técnico.
+          </h2>
+      </div>
+
+      <!--
+        Para EDITAR o conteúdo do painel que abre ao clicar em cada imagem, mexa nos data-attributes:
+        - data-categoria: Segurança | Solar | Mobilidade
+        - data-nome: título do painel
+        - data-paragrafo: descrição em 2-3 linhas
+        - data-bullets: entregas separadas por |  (ex: "Entrega 1|Entrega 2|Entrega 3")
+        - data-cta-msg: mensagem pré-pronta do WhatsApp (opcional; se omitir, usa texto padrão)
+      -->
+      <!--
+        COMO ADICIONAR VÍDEO EM UM CARD:
+        1. Converta seu vídeo com HandBrake (ver guia-handbrake-videos.md)
+        2. Salve em imagens/projetos/<nome>.mp4 (mesmo nome da imagem, só muda extensão)
+        3. No <div> do card, adicione APENAS o atributo:  data-video="imagens/projetos/<nome>.mp4"
+        4. Pronto. Comportamento:
+           - Na grade: todos os cards ficam quadrados mostrando a IMAGEM (visual uniforme)
+           - Ao passar o mouse: borda azul suave + ícone PLAY (se tem vídeo) ou LUPA (se só imagem)
+           - Ao clicar: painel lateral abre com o VÍDEO 16:9 (se cardtem data-video) ou com a IMAGEM
+      -->
+
+      <div id="galeria-projetos" class="galeria-editorial">
+
+        <!-- Imagem 1: CCO Empresas (clique abre painel COM VÍDEO) -->
+        <div class="gallery-item cascade relative"
+             data-categoria="Segurança"
+             data-nome="CCO Empresas"
+             data-cor="blue"
+             data-img="imagens/projetos/cco.jpg"
+             data-video="imagens/projetos/cco.mp4"
+             data-paragrafo="Centralização de todas as camadas de segurança física em um único Centro de Controle Operacional (CCO), com interface unificada para operadores atuarem em tempo real sobre qualquer evento, independente do subsistema que o originou."
+             data-bullets="Integração de CFTV, controle de acesso e perímetro em um só VMS|Dashboard unificado para operadores e gestores|Playbooks de resposta documentados por tipo de evento|Suporte técnico contínuo e atualização de ementa operacional"
+             data-cta-msg="Olá! Vi o case de CCO Empresas no portfólio e gostaria de conversar sobre uma solução parecida.">
+          <img src="imagens/projetos/cco.jpg" alt="Sistema centralizado de CFTV, controle de acesso e perímetro em um só VMS." class="w-full h-full object-cover" loading="lazy"/>
+          <div class="label">
+            <div class="mono text-[10px] text-blue-light tracking-widest uppercase mb-1">Segurança</div>
+            <div class="text-white font-semibold text-sm">CCO Empresas</div>
+          </div>
+          <div class="gallery-icon play" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+
+        <!-- Imagem 2: Análise Forense (clique abre painel COM VÍDEO) -->
+        <div class="gallery-item cascade relative"
+             data-categoria="Segurança"
+             data-nome="Análise Forense"
+             data-cor="blue"
+             data-img="imagens/projetos/forense.jpg"
+             data-video="imagens/projetos/forense.mp4"
+             data-paragrafo="Atualização de sistemas de CFTV convencionais com camada de inteligência artificial aplicada à busca forense, elevando sistemas tradicionais ao nível de ferramenta de investigação e gestão de risco."
+             data-bullets="Busca por região de interesse (ROI) nas gravações|Pesquisa por texto informativo: placas, cores, características|Rastreamento de alvos entre múltiplas câmeras (cross-camera)|Investigação pós-ocorrência em até 1/10 do tempo anterior"
+             data-cta-msg="Olá! Vi o case de Análise Forense no portfólio e gostaria de saber como atualizar meu CFTV atual.">
+          <img src="imagens/projetos/forense.jpg" alt="Atualização de sistemas de CFTV com uso de IA aplicada a busca forense e gestão de risco." class="w-full h-full object-cover" loading="lazy"/>
+          <div class="label">
+            <div class="mono text-[10px] text-blue-light tracking-widest uppercase mb-1">Segurança</div>
+            <div class="text-white font-semibold text-sm">Análise Forense</div>
+          </div>
+          <div class="gallery-icon play" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+
+        <!-- Imagem 3: Áreas Marítimas -->
+        <div class="gallery-item cascade relative"
+             data-categoria="Segurança"
+             data-nome="Áreas Marítimas"
+             data-cor="blue"
+             data-img="imagens/projetos/nema4x.jpg"
+             data-paragrafo="Especificação de equipamentos de segurança eletrônica para ambientes marítimos e industriais severos — portos, plataformas, áreas costeiras — onde a corrosão por maresia e exposição constante às intempéries exige certificações específicas e sobrevida operacional comprovada."
+             data-bullets="Proteção NEMA 4X e C5M anticorrosão certificada|Grau de proteção IP66/IP67 contra água, poeira e salinidade|Resistência total a intempéries, maresia e UV|Dimensionamento com margem para a vida útil real do ambiente"
+             data-cta-msg="Olá! Vi o case de Áreas Marítimas no portfólio e gostaria de conversar sobre uma instalação em ambiente severo.">
+          <img src="imagens/projetos/nema4x.jpg" alt="Produtos com proteção Nema4X e C5M anticorrosão para resistência total a intempéries." class="w-full h-full object-cover" loading="lazy"/>
+          <div class="label">
+            <div class="mono text-[10px] text-blue-light tracking-widest uppercase mb-1">Segurança</div>
+            <div class="text-white font-semibold text-sm">Áreas Marítimas</div>
+          </div>
+          <div class="gallery-icon zoom" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </div>
+        </div>
+
+        <!-- Imagem 4: Treinamento InCompany -->
+        <div class="gallery-item cascade relative"
+             data-categoria="Segurança"
+             data-nome="Treinamento InCompany"
+             data-cor="blue"
+             data-img="imagens/projetos/treinamento.jpg"
+             data-paragrafo="Capacitação técnica e operacional para equipes de integradores, centrais de monitoramento e clientes finais — presencial ou remoto, com ementa adaptada ao nível real da equipe e ao escopo da operação."
+             data-bullets="Trilha operacional para operadores de monitoramento|Trilha técnica para instaladores e integradores|Material técnico de apoio e certificação de participação|Avaliação de desempenho pós-treino com relatório para o gestor"
+             data-cta-msg="Olá! Vi o case de Treinamento InCompany no portfólio e gostaria de uma ementa para capacitar minha equipe.">
+          <img src="imagens/projetos/treinamento.jpg" alt="Treinamento para capacitação de equipe técnica e operacional." class="w-full h-full object-cover" loading="lazy"/>
+          <div class="label">
+            <div class="mono text-[10px] text-blue-light tracking-widest uppercase mb-1">Segurança</div>
+            <div class="text-white font-semibold text-sm">Treinamento InCompany</div>
+          </div>
+          <div class="gallery-icon zoom" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </div>
+        </div>
+
+        <!-- Imagem 5: Carregamento Inteligente -->
+        <div class="gallery-item cascade relative"
+             data-categoria="Mobilidade"
+             data-nome="Carregamento Inteligente"
+             data-cor="green"
+             data-img="imagens/projetos/carregamento.jpg"
+             data-paragrafo="Infraestrutura para recarga de veículos elétricos integrada ao sistema solar, com monitoramento remoto e dimensionamento preparado para evolução futura — mais pontos, carga rápida, gestão de frota."
+             data-bullets="Wallbox residencial ou comercial com proteções específicas|Integração com sistema solar: custo marginal de recarga próximo de zero|Monitoramento remoto da potência entregue e tempo de recarga|Infraestrutura dimensionada para múltiplos pontos (frotas, condomínios)"
+             data-cta-msg="Olá! Vi o case de Carregamento Inteligente no portfólio e gostaria de instalar carregador EV integrado ao solar.">
+          <img src="imagens/projetos/carregamento.jpg" alt="Estação de recarga de carro elétrico com monitoramento avançado." class="w-full h-full object-cover" loading="lazy"/>
+          <div class="label">
+            <div class="mono text-[10px] text-green-light tracking-widest uppercase mb-1">Mobilidade</div>
+            <div class="text-white font-semibold text-sm">Carregamento Inteligente</div>
+          </div>
+          <div class="gallery-icon zoom" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </div>
+        </div>
+
+        <!-- Imagem 6: Solução Off-Grid -->
+        <div class="gallery-item cascade relative"
+             data-categoria="Solar"
+             data-nome="Solução Off-Grid"
+             data-cor="green"
+             data-img="imagens/projetos/offgrid.jpg"
+             data-paragrafo="Sistema solar autônomo com banco de baterias para locais sem acesso à rede elétrica ou que exigem autonomia completa — aplicação típica em perímetros remotos, propriedades rurais e alimentação de sistemas de segurança em áreas isoladas."
+             data-bullets="Dimensionamento das cargas essenciais e autonomia por bateria|Especificação de controlador de carga, inversor e proteções|Projeto da infraestrutura de armazenamento com segurança|Energia estável para CFTV, cerca elétrica e automação em áreas remotas"
+             data-cta-msg="Olá! Vi o case de Solução Off-Grid no portfólio e gostaria de um projeto autônomo.">
+          <img src="imagens/projetos/offgrid.jpg" alt="Solução Off-Grid para sistemas de segurança e proteção de perímetro." class="w-full h-full object-cover" loading="lazy"/>
+          <div class="label">
+            <div class="mono text-[10px] text-green-light tracking-widest uppercase mb-1">Solar</div>
+            <div class="text-white font-semibold text-sm">Solução Off-Grid</div>
+          </div>
+          <div class="gallery-icon zoom" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </div>
+        </div>
+
+        <!-- Imagem 7: Sistema Híbrido -->
+        <div class="gallery-item cascade relative"
+             data-categoria="Solar"
+             data-nome="Sistema Híbrido de Energia Solar"
+             data-cor="green"
+             data-img="imagens/projetos/ongrid.jpg"
+             data-paragrafo="Combinação do melhor dos dois mundos: injeção na rede (On-Grid) com créditos abatidos da conta e, ao mesmo tempo, banco de baterias que garante autonomia em caso de queda da distribuidora. Ideal para residências de alto padrão em condomínios horizontais."
+             data-bullets="Análise do consumo histórico de 12 meses para dimensionamento preciso|Projeto civil e elétrico com ART de engenheiros habilitados|Homologação completa junto à distribuidora|Backup com baterias para operação em caso de falta de energia"
+             data-cta-msg="Olá! Vi o case de Sistema Híbrido no portfólio e gostaria de simular um projeto residencial.">
+          <img src="imagens/projetos/ongrid.jpg" alt="Solução de Energia Solar Híbrida para Residências." class="w-full h-full object-cover" loading="lazy"/>
+          <div class="label">
+            <div class="mono text-[10px] text-green-light tracking-widest uppercase mb-1">Solar</div>
+            <div class="text-white font-semibold text-sm">Sistema Híbrido de Energia Solar</div>
+          </div>
+          <div class="gallery-icon zoom" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </div>
+        </div>
+
+        <!-- Imagem 8: Usinas e Fazendas Fotovoltaicas -->
+        <div class="gallery-item cascade relative"
+             data-categoria="Solar"
+             data-nome="Usinas e Fazendas Fotovoltaicas"
+             data-cor="green"
+             data-img="imagens/projetos/usina.jpg"
+             data-paragrafo="Projetos de geração solar em larga escala para empresas e propriedades rurais que convertem despesa de energia em investimento com retorno previsível. Da especificação do terreno à conexão com a rede, cobrindo microgeração e minigeração distribuída."
+             data-bullets="Dimensionamento otimizado para o perfil de consumo e radiação local|Projeto civil, elétrico e estrutural com ART|Homologação completa junto à distribuidora de energia|Monitoramento remoto da produção e plano de manutenção programada"
+             data-cta-msg="Olá! Vi o case de Usinas Fotovoltaicas no portfólio e gostaria de conversar sobre um projeto de grande porte.">
+          <img src="imagens/projetos/usina.jpg" alt="Projetos de geração solar em larga escala para empresas e fazendas." class="w-full h-full object-cover" loading="lazy"/>
+          <div class="label">
+            <div class="mono text-[10px] text-green-light tracking-widest uppercase mb-1">Solar</div>
+            <div class="text-white font-semibold text-sm">Usinas e Fazendas Fotovoltaicas</div>
+          </div>
+          <div class="gallery-icon zoom" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CONTATO
+       ========================================================= -->
+  <section id="contato" class="py-14 sm:py-20 lg:py-24 bg-aco-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="reveal mb-10 md:mb-14">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="h-px w-8 md:w-10 bg-blue-brand"></div>
+            <span class="mono text-[10px] sm:text-xs text-blue-light tracking-[0.2em] sm:tracking-[0.3em] uppercase">Contato</span>
+          </div>
+          <h2 class="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight max-w-3xl">
+            Vamos conversar sobre o seu projeto.
+          </h2>
+          <p class="text-aco-300 text-base sm:text-lg mt-4 sm:mt-5 max-w-2xl">
+            Descreva o escopo técnico ou o perfil de consumo e nossa equipe retorna com uma proposta detalhada.
+          </p>
+      </div>
+
+      <!-- Card denso de contato -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-aco-700 border border-aco-700 rounded overflow-hidden">
+
+        <!-- Bloco 1: WhatsApp -->
+        <a href="https://wa.me/5548998370848?text=Olá!%20Vim%20pelo%20site%20Master."
+           target="_blank" rel="noopener"
+           class="reveal bg-aco-800 hover:bg-aco-700 p-6 sm:p-7 md:p-8 transition-colors duration-300 group">
+          <div class="w-11 h-11 rounded bg-whats/10 border border-whats/30 flex items-center justify-center mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-whats" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div class="mono text-[10px] text-aco-400 tracking-[0.2em] uppercase mb-2">WhatsApp direto</div>
+          <div class="font-sans text-xl font-bold text-white mb-2 group-hover:text-whats transition-colors">(48) 99837-0848</div>
+          <div class="text-aco-300 text-sm">Resposta técnica em horário comercial</div>
+        </a>
+
+        <!-- Bloco 2: Email -->
+        <a href="mailto:contato@masterss.com.br"
+           class="reveal bg-aco-800 hover:bg-aco-700 p-6 sm:p-7 md:p-8 transition-colors duration-300 group">
+          <div class="w-11 h-11 rounded bg-blue-brand/10 border border-blue-brand/30 flex items-center justify-center mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="mono text-[10px] text-aco-400 tracking-[0.2em] uppercase mb-2">E-mail institucional</div>
+          <div class="font-sans text-xl font-bold text-white mb-2 group-hover:text-blue-light transition-colors break-all">contato@masterss.com.br</div>
+          <div class="text-aco-300 text-sm">Para escopos técnicos detalhados</div>
+        </a>
+
+        <!-- Bloco 3: Localização -->
+        <div class="reveal bg-aco-800 p-6 sm:p-7 md:p-8">
+          <div class="w-11 h-11 rounded bg-aco-600 border border-aco-500 flex items-center justify-center mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-aco-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="mono text-[10px] text-aco-400 tracking-[0.2em] uppercase mb-2">Localização</div>
+          <div class="font-sans text-xl font-bold text-white mb-2">Grande Florianópolis</div>
+          <div class="text-aco-300 text-sm">Santa Catarina · Atendimento nacional</div>
+        </div>
+
+      </div>
+
+      <!-- CTA grande -->
+      <div class="reveal mt-8 md:mt-10 text-center">
+        <a href="https://wa.me/5548998370848?text=Olá!%20Gostaria%20de%20conversar%20sobre%20um%20projeto."
+           target="_blank" rel="noopener"
+           class="inline-flex items-center gap-3 bg-blue-brand hover:bg-blue-dark text-white font-semibold text-sm sm:text-base px-6 sm:px-10 py-4 sm:py-5 rounded transition-all duration-300 w-full sm:w-auto justify-center">
+          Iniciar conversa agora
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       RODAPÉ
+       ========================================================= -->
+  <footer class="bg-aco-900 border-t border-aco-700 py-10 sm:py-12 lg:py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 mb-8 sm:mb-10">
+
+        <div class="sm:col-span-2 md:col-span-2">
+          <div class="flex items-center gap-3 mb-4">
+            <img src="imagens/logo-sem-fundo.png" alt="Master" class="h-12 w-auto filter brightness-110"/>
+            <div class="leading-tight">
+              <div class="font-sans text-xl font-bold text-white">MASTER</div>
+              <div class="mono text-[10px] font-medium text-aco-300 tracking-[0.2em] -mt-0.5">ENGENHARIA APLICADA</div>
+            </div>
+          </div>
+          <p class="text-aco-300 text-sm leading-relaxed max-w-md">
+            Projetos técnicos em Segurança Eletrônica e Sistemas Solares, com assinatura de engenheiros habilitados e certificação dos principais fabricantes do mercado.
+          </p>
+        </div>
+
+        <div>
+          <div class="mono text-[10px] text-aco-400 tracking-[0.2em] uppercase mb-4">Divisões</div>
+          <ul class="space-y-2 text-sm text-aco-300">
+            <li><a href="seguranca.html" class="hover:text-blue-light transition-colors">Soluções em Segurança</a></li>
+            <li><a href="solar.html"     class="hover:text-green-light transition-colors">Sistemas Solares</a></li>
+            <li><a href="#empresa"       class="hover:text-aco-100 transition-colors">A Empresa</a></li>
+            <li><a href="#projetos"      class="hover:text-aco-100 transition-colors">Projetos</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="mono text-[10px] text-aco-400 tracking-[0.2em] uppercase mb-4">Contato</div>
+          <ul class="space-y-2 text-sm text-aco-300">
+            <li><a href="https://wa.me/5548998370848" target="_blank" rel="noopener" class="hover:text-aco-100 transition-colors">(48) 99837-0848</a></li>
+            <li><a href="mailto:contato@masterss.com.br" class="hover:text-aco-100 transition-colors break-all">contato@masterss.com.br</a></li>
+            <li>Grande Florianópolis · SC</li>
+            <li>Atendimento nacional</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="border-t border-aco-700 pt-6 space-y-3">
+        <p class="text-xs text-aco-400 leading-relaxed text-justify max-w-5xl">
+          Todas as informações, projetos técnicos e materiais apresentados neste site são de autoria e propriedade exclusiva da Master. A reprodução, cópia ou uso comercial não autorizado é vedado pela Lei de Direitos Autorais (Lei 9.610/98). Marcas de fabricantes eventualmente referenciadas pertencem aos seus respectivos detentores de direitos.
+        </p>
+        <p class="text-xs text-aco-400">
+          © 2026 Master · Engenharia Aplicada. Todos os direitos reservados.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== PAINEL LATERAL DE PROJETO ========== -->
+  <div id="panelOverlay" class="panel-overlay" aria-hidden="true"></div>
+  <aside id="sidePanel" class="side-panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle" aria-hidden="true">
+    <button class="side-panel-close" aria-label="Fechar">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+
+    <!-- Container de mídia do painel: pode receber vídeo (16:9) OU imagem, dependendo do card clicado -->
+    <div id="panelMedia" class="side-panel-media">
+      <img id="panelImg" class="side-panel-img" src="" alt=""/>
+      <video id="panelVideo"
+             class="side-panel-video"
+             autoplay muted loop playsinline
+             preload="metadata"
+             disablepictureinpicture
+             controlslist="nodownload nofullscreen noremoteplayback"
+             oncontextmenu="return false;"
+             style="display:none;">
+      </video>
+    </div>
+
+    <div class="p-7 md:p-9">
+      <!-- Categoria -->
+      <div class="flex items-center gap-3 mb-5">
+        <div id="panelAccent" class="h-px w-8 bg-blue-brand"></div>
+        <span id="panelCategoria" class="mono text-xs text-blue-light tracking-[0.3em] uppercase">Categoria</span>
+      </div>
+
+      <!-- Título -->
+      <h3 id="panelTitle" class="font-sans text-2xl md:text-3xl font-bold text-white leading-tight mb-5">Título do projeto</h3>
+
+      <!-- Parágrafo -->
+      <p id="panelParagrafo" class="text-aco-300 text-base leading-relaxed mb-7">Descrição.</p>
+
+      <!-- Separador -->
+      <div class="h-px bg-aco-700 mb-6"></div>
+
+      <!-- Entregas -->
+      <div class="mono text-[10px] text-aco-400 tracking-[0.2em] uppercase mb-4">O que entregamos</div>
+      <ul id="panelBullets" class="panel-bullets mb-8"></ul>
+
+      <!-- CTA -->
+      <a id="panelCta" href="#" target="_blank" rel="noopener"
+         class="inline-flex items-center justify-between gap-4 w-full bg-blue-brand hover:bg-blue-dark text-white font-semibold px-6 py-4 rounded transition-all duration-300">
+        <span>Falar sobre uma solução parecida</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Botão flutuante WhatsApp -->
+  <a href="https://wa.me/5548998370848?text=Olá!%20Vim%20pelo%20site" target="_blank" rel="noopener" aria-label="WhatsApp"
+     class="pulse-ring fixed bottom-6 right-6 z-40 w-14 h-14 md:w-16 md:h-16 bg-whats hover:bg-green-600 text-white rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-110">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 md:w-7 md:h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  </a>
+
+  <script>
+    // Mobile menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => { hamburger.classList.toggle('open'); mobileMenu.classList.toggle('open'); });
+    mobileMenu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => { hamburger.classList.remove('open'); mobileMenu.classList.remove('open'); }));
+
+    // ============ PAINEL LATERAL DE PROJETO ============
+    const galleryItems = Array.from(document.querySelectorAll('#galeria-projetos .gallery-item'));
+    const panel        = document.getElementById('sidePanel');
+    const overlay      = document.getElementById('panelOverlay');
+    const panelClose   = panel.querySelector('.side-panel-close');
+    const panelImg     = document.getElementById('panelImg');
+    const panelVideo   = document.getElementById('panelVideo');
+    const panelCategoria = document.getElementById('panelCategoria');
+    const panelAccent  = document.getElementById('panelAccent');
+    const panelTitle   = document.getElementById('panelTitle');
+    const panelParagrafo = document.getElementById('panelParagrafo');
+    const panelBullets = document.getElementById('panelBullets');
+    const panelCta     = document.getElementById('panelCta');
+
+    const PHONE = '5548998370848';
+
+    function openPanel(item) {
+      const cor = item.dataset.cor === 'green' ? 'green' : 'blue';
+
+      // Mídia: vídeo se o card tiver data-video; senão, imagem
+      if (item.dataset.video) {
+        panelVideo.src = item.dataset.video;
+        panelVideo.style.display = 'block';
+        panelImg.style.display = 'none';
+        panelVideo.play().catch(() => {}); // ignora erro silenciosamente (ex: política de autoplay)
+      } else {
+        panelImg.src = item.dataset.img || item.querySelector('img').src;
+        panelImg.alt = item.querySelector('img').alt || '';
+        panelImg.style.display = 'block';
+        panelVideo.style.display = 'none';
+        panelVideo.pause();
+        panelVideo.removeAttribute('src');
+        panelVideo.load();
+      }
+
+      // Categoria + cor de destaque
+      panelCategoria.textContent = (item.dataset.categoria || '').toUpperCase();
+      if (cor === 'green') {
+        panelCategoria.classList.remove('text-blue-light');
+        panelCategoria.classList.add('text-green-light');
+        panelAccent.classList.remove('bg-blue-brand');
+        panelAccent.classList.add('bg-green-brand');
+        panelCta.classList.remove('bg-blue-brand','hover:bg-blue-dark');
+        panelCta.classList.add('bg-green-brand','hover:bg-green-dark');
+        panelBullets.classList.add('green');
+      } else {
+        panelCategoria.classList.remove('text-green-light');
+        panelCategoria.classList.add('text-blue-light');
+        panelAccent.classList.remove('bg-green-brand');
+        panelAccent.classList.add('bg-blue-brand');
+        panelCta.classList.remove('bg-green-brand','hover:bg-green-dark');
+        panelCta.classList.add('bg-blue-brand','hover:bg-blue-dark');
+        panelBullets.classList.remove('green');
+      }
+
+      // Título e parágrafo
+      panelTitle.textContent = item.dataset.nome || '';
+      panelParagrafo.textContent = item.dataset.paragrafo || '';
+
+      // Bullets
+      panelBullets.innerHTML = '';
+      const bullets = (item.dataset.bullets || '').split('|').map(s => s.trim()).filter(Boolean);
+      bullets.forEach(b => {
+        const li = document.createElement('li');
+        li.textContent = b;
+        panelBullets.appendChild(li);
+      });
+
+      // CTA do WhatsApp
+      const msg = item.dataset.ctaMsg || `Olá! Vi o case "${item.dataset.nome}" no portfólio da Master e gostaria de conversar sobre uma solução parecida.`;
+      panelCta.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
+
+      // Abre
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden','false');
+      panel.classList.add('open');
+      panel.setAttribute('aria-hidden','false');
+      document.body.classList.add('panel-open');
+    }
+
+    function closePanel() {
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden','true');
+      panel.classList.remove('open');
+      panel.setAttribute('aria-hidden','true');
+      document.body.classList.remove('panel-open');
+      // Pausa o vídeo e libera a memória
+      if (panelVideo) {
+        panelVideo.pause();
+        panelVideo.removeAttribute('src');
+        panelVideo.load();
+      }
+    }
+
+    galleryItems.forEach(item => item.addEventListener('click', () => openPanel(item)));
+    panelClose.addEventListener('click', closePanel);
+    overlay.addEventListener('click', closePanel);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && panel.classList.contains('open')) closePanel();
+    });
+
+    // ============ HERO LOTTIE + RELÓGIO + PAUSE POR VIEWPORT ============
+    const heroAnim = document.getElementById('hero-anim-index');
+    const lottieContainer = document.getElementById('lottie-hero-index');
+    let lottieAnim = null;
+
+    if (lottieContainer && typeof lottie !== 'undefined') {
+      // Carrega a animação Lottie do JSON local
+      lottieAnim = lottie.loadAnimation({
+        container: lottieContainer,
+        renderer: 'svg',
+        loop: true,
+        autoplay: true,
+        path: 'imagens/animacoes/index.json'
+      });
+      // Fallback visível no console se falhar
+      lottieAnim.addEventListener('data_failed', () => {
+        console.error('Erro ao carregar imagens/animacoes/index.json — verifique se o arquivo existe.');
+      });
+    }
+
+    if (heroAnim) {
+      // Pausa quando sai da viewport (economia de bateria em mobile)
+      const heroObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            if (lottieAnim) lottieAnim.play();
+          } else {
+            if (lottieAnim) lottieAnim.pause();
+          }
+        });
+      }, { threshold: 0.15 });
+      heroObs.observe(heroAnim);
+    }
+
+    // ============ REVEAL (padrão + cascata na galeria) ============
+    const obs = new IntersectionObserver((entries) => entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    }), { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.reveal, .cascade').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>

@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <title>Sistemas Solares — Master Engenharia Aplicada</title>
+  <meta name="description" content="Divisão de Sistemas Solares da Master: Energia Solar On-Grid, Off-Grid e Mobilidade Elétrica. Projetos civis e elétricos com assinatura de engenheiros." />
+
+  <meta property="og:site_name" content="Master" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.masterss.com.br/solar.html" />
+  <meta property="og:title" content="Sistemas Solares — Master Engenharia Aplicada" />
+  <meta property="og:description" content="Projetos solares On-Grid, Off-Grid e Mobilidade Elétrica dimensionados sob demanda real, com assinatura de engenheiros habilitados." />
+  <meta property="og:image" content="https://www.masterss.com.br/imagens/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/png" href="imagens/logo-sem-fundo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          'aco-900': '#0A0E1A', 'aco-800': '#0F1623', 'aco-700': '#1A2332',
+          'aco-600': '#2A3444', 'aco-500': '#3D4A5F', 'aco-400': '#6B7A91',
+          'aco-300': '#A3AFC2', 'aco-200': '#D5DBE4', 'aco-100': '#EEF1F5', 'aco-50': '#F7F9FB',
+          'blue-brand': '#1E6BC6', 'blue-light': '#4A90D9', 'blue-dark': '#154A8B',
+          'green-brand': '#2E8B57', 'green-light': '#3FA76A', 'green-dark': '#206341',
+          'whats': '#25D366',
+        },
+        fontFamily: {
+          'sans': ['"IBM Plex Sans"', 'sans-serif'],
+          'mono': ['"IBM Plex Mono"', 'monospace'],
+        },
+      }},
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      color: #1F2937;
+      background: #F7F9FB;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4 { font-family: 'IBM Plex Sans', sans-serif; letter-spacing: -0.02em; font-weight: 600; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+
+    /* Em seções escuras, cor do corpo deve ser clara */
+    .dark-section { color: #D5DBE4; }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .menu-blur { backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px); }
+
+    .tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .tech-grid-light {
+      background-image:
+        linear-gradient(to right, rgba(31,41,55,0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(31,41,55,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .scan-lines {
+      background-image: repeating-linear-gradient(
+        0deg, transparent, transparent 2px,
+        rgba(255,255,255,0.008) 2px, rgba(255,255,255,0.008) 4px
+      );
+    }
+
+    .accent-bar {
+      position: relative;
+    }
+    .accent-bar::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.3em;
+      bottom: 0.3em;
+      width: 3px;
+      background: #2E8B57;
+    }
+
+    .pulse-ring::before {
+      content: ''; position: absolute; inset: -6px;
+      border-radius: 9999px;
+      background: rgba(37, 211, 102, 0.4);
+      animation: pulseRing 2s ease-out infinite;
+      z-index: -1;
+    }
+    @keyframes pulseRing {
+      0%   { transform: scale(0.95); opacity: 0.7; }
+      100% { transform: scale(1.4);  opacity: 0;   }
+    }
+
+    .mobile-menu { max-height: 0; overflow: hidden; transition: max-height 400ms ease; }
+    .mobile-menu.open { max-height: 520px; }
+    .hamburger span { transition: all 300ms ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Bullets técnicos em seções claras */
+    .tech-list li {
+      position: relative;
+      padding-left: 1.4em;
+    }
+    .tech-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.75em;
+      width: 10px;
+      height: 1px;
+      background: #2E8B57;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb a { color: #A3AFC2; transition: color 200ms; }
+    .breadcrumb a:hover { color: #3FA76A; }
+    .breadcrumb .separator { color: #3D4A5F; margin: 0 0.5rem; }
+    .breadcrumb .current { color: #3FA76A; }
+
+    /* ========== BLUEPRINT SOLAR ========== */
+    @keyframes blink-op {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.35; }
+    }
+    .anim-blink { animation: blink-op 1.8s ease-in-out infinite; }
+
+    /* Sol rotacionando lento */
+    @keyframes sun-rotate-sol {
+      0%   { transform: translate(100px, 110px) rotate(0deg); }
+      100% { transform: translate(100px, 110px) rotate(360deg); }
+    }
+    .anim-sun { transform-box: fill-box; animation: sun-rotate-sol 24s linear infinite; }
+
+    /* Painel: brilho sutil ciclando */
+    @keyframes panel-glow-sol {
+      0%, 100% { opacity: 0.6; }
+      50%      { opacity: 1; }
+    }
+    .anim-panel { animation: panel-glow-sol 4s ease-in-out infinite; }
+
+    /* Bateria: nível subindo e descendo */
+    @keyframes battery-fill {
+      0%, 100% { width: 18; opacity: 0.8; }
+      50%      { width: 10; opacity: 0.5; }
+    }
+    .anim-battery { animation: battery-fill 5s ease-in-out infinite; transform-origin: left; }
+
+    /* Pausar quando fora da viewport */
+    .hero-anim-paused .anim-blink,
+    .hero-anim-paused .anim-sun,
+    .hero-anim-paused .anim-panel,
+    .hero-anim-paused .anim-battery,
+    .hero-anim-paused .anim-flow {
+      animation-play-state: paused;
+    }
+
+    /* ========== CONTAINER LOTTIE ========== */
+    .lottie-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lottie-container svg {
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
+    }
+  </style>
+
+  <!-- Lottie Web (biblioteca oficial via CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+</head>
+
+<body>
+
+  <!-- =========================================================
+       MENU FIXO
+       ========================================================= -->
+  <header class="fixed top-0 left-0 right-0 z-50 menu-blur bg-aco-900/85 border-b border-aco-700/60">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+
+      <a href="index.html" class="flex items-center gap-2 sm:gap-3 group">
+        <img src="imagens/logo-sem-fundo.png" alt="Master" class="h-8 sm:h-10 md:h-12 w-auto filter brightness-110"/>
+        <div class="hidden sm:block leading-tight">
+          <div class="font-sans text-base md:text-lg font-bold text-white tracking-tight">MASTER</div>
+          <div class="mono text-[9px] md:text-[10px] font-medium text-aco-300 tracking-[0.2em] -mt-0.5">ENGENHARIA APLICADA</div>
+        </div>
+      </a>
+
+      <ul class="hidden lg:flex items-center gap-7">
+        <li><a href="index.html"            class="text-aco-100 text-sm font-medium hover:text-green-light transition-colors">Início</a></li>
+        <li><a href="index.html#empresa"    class="text-aco-100 text-sm font-medium hover:text-green-light transition-colors">A Empresa</a></li>
+        <li><a href="seguranca.html"        class="text-aco-100 text-sm font-medium hover:text-green-light transition-colors">Soluções em Segurança</a></li>
+        <li><a href="solar.html"            class="text-green-light text-sm font-semibold border-b-2 border-green-brand pb-6 -mb-6">Sistemas Solares</a></li>
+        <li><a href="index.html#projetos"   class="text-aco-100 text-sm font-medium hover:text-green-light transition-colors">Projetos</a></li>
+        <li><a href="#contato"              class="text-aco-100 text-sm font-medium hover:text-green-light transition-colors">Contato</a></li>
+      </ul>
+
+      <!-- Seletor de idioma (bandeira dos EUA = versão em inglês) -->
+      <a href="en/solar.html"
+         class="hidden lg:flex items-center justify-center w-9 h-9 rounded border border-aco-600 hover:border-green-light transition-colors mr-2"
+         aria-label="View English version" title="English">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="14" viewBox="0 0 20 14">
+          <rect width="20" height="14" fill="#B22234" rx="1"/>
+          <path d="M0 1.5h20M0 3.5h20M0 5.5h20M0 7.5h20M0 9.5h20M0 11.5h20" stroke="#fff" stroke-width="1"/>
+          <rect width="9" height="7.5" fill="#3C3B6E"/>
+        </svg>
+      </a>
+
+      <a href="https://wa.me/5548998370848?text=Olá!%20Vim%20pelo%20site%20Master%20Sistemas%20Solares."
+         target="_blank" rel="noopener"
+         class="hidden lg:inline-flex items-center gap-2 bg-green-brand hover:bg-green-dark text-white text-sm font-semibold px-5 py-2.5 rounded transition-all duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Falar com especialista
+      </a>
+
+      <button id="hamburger" class="lg:hidden hamburger flex flex-col justify-center items-center w-10 h-10 gap-1.5" aria-label="Menu">
+        <span class="w-6 h-0.5 bg-aco-100"></span>
+        <span class="w-6 h-0.5 bg-aco-100"></span>
+        <span class="w-6 h-0.5 bg-aco-100"></span>
+      </button>
+    </nav>
+
+    <div id="mobileMenu" class="mobile-menu lg:hidden bg-aco-800 border-t border-aco-700">
+      <ul class="flex flex-col px-6 py-4 gap-1">
+        <li><a href="index.html"            class="block py-3 text-aco-100 font-medium border-b border-aco-700">Início</a></li>
+        <li><a href="index.html#empresa"    class="block py-3 text-aco-100 font-medium border-b border-aco-700">A Empresa</a></li>
+        <li><a href="seguranca.html"        class="block py-3 text-aco-100 font-medium border-b border-aco-700">Soluções em Segurança</a></li>
+        <li><a href="solar.html"            class="block py-3 text-green-light font-semibold border-b border-aco-700">Sistemas Solares</a></li>
+        <li><a href="index.html#projetos"   class="block py-3 text-aco-100 font-medium border-b border-aco-700">Projetos</a></li>
+        <li><a href="#contato"              class="block py-3 text-aco-100 font-medium border-b border-aco-700">Contato</a></li>
+        <li class="pt-3">
+          <a href="https://wa.me/5548998370848" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-green-brand text-white font-semibold px-5 py-3 rounded">
+            Falar no WhatsApp
+          </a>
+        </li>
+        <!-- Seletor de idioma no menu mobile -->
+        <li class="pt-2">
+          <a href="en/solar.html"
+             class="flex items-center justify-center gap-2 text-aco-300 text-sm py-2 border border-aco-700 rounded">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="14" viewBox="0 0 20 14">
+              <rect width="20" height="14" fill="#B22234" rx="1"/>
+              <path d="M0 1.5h20M0 3.5h20M0 5.5h20M0 7.5h20M0 9.5h20M0 11.5h20" stroke="#fff" stroke-width="1"/>
+              <rect width="9" height="7.5" fill="#3C3B6E"/>
+            </svg>
+            English version
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO (escuro para transição suave com o index)
+       ========================================================= -->
+  <section class="dark-section relative pt-24 pb-12 sm:pt-28 sm:pb-16 md:pt-40 md:pb-24 overflow-hidden bg-aco-900">
+    <div class="absolute inset-0 tech-grid pointer-events-none"></div>
+    <div class="absolute inset-0 scan-lines pointer-events-none"></div>
+    <div class="absolute top-0 right-0 w-[700px] h-[700px] bg-green-brand/8 rounded-full blur-[120px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <nav class="breadcrumb mono text-[10px] sm:text-xs tracking-wider mb-6 sm:mb-10 reveal">
+        <a href="index.html">INÍCIO</a>
+        <span class="separator">/</span>
+        <span class="current">SISTEMAS SOLARES</span>
+      </nav>
+
+      <div class="grid lg:grid-cols-5 gap-8 md:gap-10 lg:gap-16 items-center">
+
+        <!-- COLUNA ESQUERDA -->
+        <div class="lg:col-span-3 order-1">
+
+          <div class="reveal mb-6 md:mb-8 flex items-center gap-3">
+            <div class="h-px w-10 md:w-12 bg-green-brand"></div>
+            <span class="mono text-[10px] sm:text-xs text-green-light tracking-[0.2em] sm:tracking-[0.3em] uppercase">Divisão de Sistemas Solares</span>
+          </div>
+
+          <h1 class="reveal font-sans text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.1] mb-5 md:mb-6 tracking-tight">
+            Engenharia solar <span class="text-green-light">dimensionada sob demanda real</span>.
+          </h1>
+
+          <p class="reveal text-base sm:text-lg md:text-xl text-aco-300 max-w-2xl mb-8 md:mb-10 leading-relaxed">
+            Projetos On-Grid, Off-Grid e Mobilidade Elétrica para residências e empresas, com projeto civil e elétrico assinados por engenheiros habilitados e ART emitida.
+          </p>
+
+          <div class="reveal flex flex-col sm:flex-row gap-3">
+            <a href="#on-grid"
+               class="inline-flex items-center justify-between gap-4 sm:gap-6 bg-green-brand hover:bg-green-dark text-white font-semibold px-5 sm:px-6 py-3.5 sm:py-4 rounded transition-all duration-300 w-full sm:w-auto sm:min-w-[260px]">
+              <span class="text-sm sm:text-base">Explorar as soluções</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="5 12 12 19 19 12"/></svg>
+            </a>
+            <a href="https://wa.me/5548998370848?text=Olá!%20Gostaria%20de%20conversar%20sobre%20um%20projeto%20solar."
+               target="_blank" rel="noopener"
+               class="inline-flex items-center justify-between gap-4 sm:gap-6 bg-transparent border border-aco-500 hover:border-green-light text-white font-semibold px-5 sm:px-6 py-3.5 sm:py-4 rounded transition-all duration-300 w-full sm:w-auto sm:min-w-[260px]">
+              <span class="text-sm sm:text-base">Simular meu projeto</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- COLUNA DIREITA: blueprint de Energia Solar -->
+        <div class="reveal lg:col-span-2 order-2">
+          <div id="hero-anim-solar" class="relative w-full aspect-square max-w-[280px] sm:max-w-[380px] md:max-w-[420px] lg:max-w-[460px] mx-auto">
+
+            <div class="absolute inset-0 border border-aco-600 rounded bg-aco-800/40 backdrop-blur-sm overflow-hidden">
+
+              <!-- Cabeçalho -->
+              <div class="absolute top-0 left-0 right-0 flex items-center justify-between px-4 py-2.5 border-b border-aco-700 bg-aco-900/60 z-20">
+                <div class="flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3FA76A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                  </svg>
+                  <span class="mono text-[9px] text-aco-300 tracking-[0.2em] uppercase">Projeto Integrado · Energia Solar</span>
+                </div>
+              </div>
+
+              <!-- Lottie: animação carregada do JSON externo -->
+              <div id="lottie-hero-solar" class="absolute inset-0 lottie-container" style="padding-top: 40px; padding-bottom: 36px;"></div>
+
+              <!-- Rodapé: indicadores -->
+              <div class="absolute bottom-0 left-0 right-0 flex items-center justify-center px-4 py-2 border-t border-aco-700 bg-aco-900/80 z-10">
+                <div class="flex items-center gap-3">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-green-light anim-blink"></span>
+                    <span class="mono text-[9px] text-aco-300 tracking-wider uppercase">Geração</span>
+                  </div>
+                  <span class="mono text-[9px] text-aco-500">·</span>
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-green-light"></span>
+                    <span class="mono text-[9px] text-aco-300 tracking-wider uppercase">Armazenamento</span>
+                  </div>
+                  <span class="mono text-[9px] text-aco-500">·</span>
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-green-light"></span>
+                    <span class="mono text-[9px] text-aco-300 tracking-wider uppercase">Mobilidade</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SOBRE A DIVISÃO (seção CLARA)
+       ========================================================= -->
+  <section class="py-14 sm:py-20 lg:py-24 bg-white border-y border-aco-100 relative overflow-hidden">
+    <div class="absolute inset-0 tech-grid-light pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <div class="reveal mb-10 md:mb-14">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="h-px w-8 md:w-10 bg-green-brand"></div>
+          <span class="mono text-[10px] sm:text-xs text-green-brand tracking-[0.2em] sm:tracking-[0.3em] uppercase">Sobre a divisão</span>
+        </div>
+        <h2 class="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-aco-900 leading-tight max-w-3xl">
+          Energia que vem da análise técnica, não do catálogo.
+        </h2>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-8 md:gap-10 lg:gap-14">
+
+        <div class="reveal lg:col-span-2 space-y-5 md:space-y-6 text-aco-500 text-sm sm:text-base leading-relaxed">
+          <p class="accent-bar pl-5 text-base sm:text-lg text-aco-900">
+            A divisão de <strong class="text-aco-900">Sistemas Solares</strong> da Master é especializada em projetos de <strong class="text-aco-900">microgeração distribuída</strong> e <strong class="text-aco-900">sistemas autônomos</strong>, com atendimento a residências de condomínios horizontais e empresas de médio porte.
+          </p>
+          <p>
+            Cada projeto parte do <strong class="text-aco-900">consumo real</strong> do cliente, histórico de contas, perfil de uso, orientação solar, estrutura disponível, e não de dimensionamentos genéricos. O resultado é um sistema que entrega exatamente a produção necessária, com retorno de investimento previsível.
+          </p>
+          <p>
+            Entregamos projeto civil e elétrico com <strong class="text-aco-900">ART emitida</strong>, homologação junto à distribuidora, instalação com equipe própria, monitoramento remoto da geração e, quando aplicável, infraestrutura preparada para integração com <strong class="text-aco-900">mobilidade elétrica</strong> (carregadores de veículos).
+          </p>
+        </div>
+
+        <div class="reveal bg-aco-50 border border-aco-100 rounded">
+          <div class="p-6 border-b border-aco-100">
+            <div class="mono text-[10px] text-green-brand tracking-[0.2em] uppercase mb-1">Para quem</div>
+            <h3 class="font-sans text-xl font-bold text-aco-900">Perfis atendidos</h3>
+          </div>
+          <ul class="divide-y divide-aco-100">
+            <li class="p-5">
+              <div class="text-aco-900 text-sm font-semibold mb-1">Residências de alto padrão</div>
+              <div class="text-aco-400 text-xs">Casas em condomínios horizontais com estrutura para sistema fotovoltaico próprio</div>
+            </li>
+            <li class="p-5">
+              <div class="text-aco-900 text-sm font-semibold mb-1">Empresas de médio porte</div>
+              <div class="text-aco-400 text-xs">Comércios, indústrias e serviços com consumo elétrico expressivo</div>
+            </li>
+            <li class="p-5">
+              <div class="text-aco-900 text-sm font-semibold mb-1">Propriedades rurais</div>
+              <div class="text-aco-400 text-xs">Sítios, fazendas e áreas remotas que precisam de autonomia Off-Grid</div>
+            </li>
+            <li class="p-5">
+              <div class="text-aco-900 text-sm font-semibold mb-1">Condomínios</div>
+              <div class="text-aco-400 text-xs">Áreas comuns com consumo coletivo e infraestrutura para recarga EV</div>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SERVIÇO 01 — ON-GRID (seção ESCURA)
+       ========================================================= -->
+  <section id="on-grid" class="dark-section py-14 sm:py-20 lg:py-24 bg-aco-900 relative overflow-hidden">
+    <div class="absolute inset-0 tech-grid pointer-events-none opacity-40"></div>
+    <div class="absolute top-0 left-0 w-[500px] h-[500px] bg-green-brand/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <div class="reveal mb-10 md:mb-12">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="h-px w-8 md:w-10 bg-green-brand"></div>
+          <span class="mono text-[10px] sm:text-xs text-green-light tracking-[0.2em] sm:tracking-[0.3em] uppercase">Serviço 01</span>
+        </div>
+        <h2 class="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight max-w-4xl">
+          Energia Solar On-Grid
+        </h2>
+        <p class="text-aco-300 text-base sm:text-lg mt-4 sm:mt-5 max-w-3xl">
+          Sistema conectado à rede da distribuidora. A energia excedente gerada é injetada e se transforma em créditos abatidos da conta. Ideal para quem busca economia e retorno financeiro.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-aco-700 border border-aco-700 rounded overflow-hidden">
+
+        <div class="bg-aco-800 p-5 sm:p-6 md:p-7">
+          <div class="mono text-[10px] text-green-light tracking-[0.2em] uppercase mb-4">01 · Como funciona</div>
+          <ul class="tech-list space-y-3 text-sm text-aco-200" style="--mb: #3FA76A;">
+            <li>Análise do histórico de consumo de 12 meses</li>
+            <li>Levantamento técnico do local (telhado, estrutura, orientação)</li>
+            <li>Dimensionamento de módulos, inversor e proteções</li>
+            <li>Projeto civil e elétrico com ART</li>
+            <li>Homologação junto à distribuidora de energia</li>
+          </ul>
+        </div>
+
+        <div class="bg-aco-800 p-5 sm:p-6 md:p-7">
+          <div class="mono text-[10px] text-green-light tracking-[0.2em] uppercase mb-4">02 · Resultados típicos</div>
+          <ul class="tech-list space-y-3 text-sm text-aco-200">
+            <li>Redução de 70% a 95% da conta de energia</li>
+            <li>Retorno do investimento em 4 a 6 anos</li>
+            <li>Vida útil dos módulos superior a 25 anos</li>
+            <li>Garantia de geração contratual com o fabricante</li>
+            <li>Monitoramento remoto da produção em tempo real</li>
+          </ul>
+        </div>
+
+        <div class="bg-aco-800 p-5 sm:p-6 md:p-7">
+          <div class="mono text-[10px] text-green-light tracking-[0.2em] uppercase mb-4">03 · Entrega</div>
+          <ul class="tech-list space-y-3 text-sm text-aco-200 mb-6">
+            <li>Instalação com equipe própria</li>
+            <li>Documentação completa de homologação</li>
+            <li>Comissionamento e handover</li>
+            <li>Suporte pós-instalação</li>
+          </ul>
+
+          <div class="pt-5 border-t border-aco-600">
+            <div class="mono text-[10px] text-green-light tracking-[0.2em] uppercase mb-2">Público-alvo</div>
+            <p class="text-sm text-aco-200">Residências e empresas conectadas à rede elétrica que querem reduzir a conta de luz e capturar retorno financeiro de longo prazo.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="reveal mt-8 md:mt-10 flex flex-wrap items-center justify-between gap-4 bg-aco-800 border border-aco-700 rounded p-5 sm:p-6">
+        <div>
+          <div class="font-sans text-lg font-semibold text-white">Quer saber quanto você economizaria?</div>
+          <div class="text-sm text-aco-300 mt-1">Enviamos uma simulação técnica a partir das suas últimas contas de luz.</div>
+        </div>
+        <a href="https://wa.me/5548998370848?text=Olá!%20Tenho%20interesse%20em%20Energia%20Solar%20On-Grid."
+           target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 bg-green-brand hover:bg-green-dark text-white font-semibold px-6 py-3 rounded transition-all duration-300 shrink-0">
+          Solicitar simulação
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SERVIÇO 02 — OFF-GRID (seção CLARA)
+       ========================================================= -->
+  <section id="off-grid" class="py-14 sm:py-20 lg:py-24 bg-aco-50 border-y border-aco-100 relative overflow-hidden">
+    <div class="absolute inset-0 tech-grid-light pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <div class="reveal mb-10 md:mb-12">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="h-px w-8 md:w-10 bg-green-brand"></div>
+          <span class="mono text-[10px] sm:text-xs text-green-brand tracking-[0.2em] sm:tracking-[0.3em] uppercase">Serviço 02</span>
+        </div>
+        <h2 class="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-aco-900 leading-tight max-w-4xl">
+          Energia Solar Off-Grid
+        </h2>
+        <p class="text-aco-500 text-base sm:text-lg mt-4 sm:mt-5 max-w-3xl">
+          Sistema autônomo com baterias, independente da rede elétrica. Para quem precisa de autonomia completa ou atua em locais sem acesso regular à distribuidora.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-aco-200 border border-aco-200 rounded overflow-hidden">
+
+        <div class="bg-white p-5 sm:p-6 md:p-7">
+          <div class="mono text-[10px] text-green-brand tracking-[0.2em] uppercase mb-4">01 · Como funciona</div>
+          <ul class="tech-list space-y-3 text-sm text-aco-500">
+            <li>Mapeamento das cargas elétricas essenciais</li>
+            <li>Dimensionamento do banco de baterias por autonomia desejada</li>
+            <li>Especificação de controlador de carga e inversor</li>
+            <li>Projeto da infraestrutura de armazenamento</li>
+            <li>Instalação completa com proteções e aterramento</li>
+          </ul>
+        </div>
+
+        <div class="bg-white p-5 sm:p-6 md:p-7">
+          <div class="mono text-[10px] text-green-brand tracking-[0.2em] uppercase mb-4">02 · Quando usar</div>
+          <ul class="tech-list space-y-3 text-sm text-aco-500">
+            <li>Propriedades rurais sem rede elétrica próxima</li>
+            <li>Sítios e casas de campo com uso intermitente</li>
+            <li>Áreas de preservação ambiental</li>
+            <li>Backup de energia crítica (clínicas, data centers pequenos)</li>
+            <li>Sistemas de bombeamento e irrigação remotos</li>
+          </ul>
+        </div>
+
+        <div class="bg-white p-5 sm:p-6 md:p-7">
+          <div class="mono text-[10px] text-green-brand tracking-[0.2em] uppercase mb-4">03 · Entrega</div>
+          <ul class="tech-list space-y-3 text-sm text-aco-500 mb-6">
+            <li>Projeto civil e elétrico com ART</li>
+            <li>Instalação do sistema completo</li>
+            <li>Treinamento de uso para o cliente</li>
+            <li>Plano de manutenção programada</li>
+          </ul>
+
+          <div class="pt-5 border-t border-aco-100">
+            <div class="mono text-[10px] text-green-brand tracking-[0.2em] uppercase mb-2">Público-alvo</div>
+            <p class="text-sm text-aco-500">Clientes que precisam de autonomia total, por localização, perfil de uso ou criticidade da operação.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="reveal mt-8 md:mt-10 flex flex-wrap items-center justify-between gap-4 bg-white border border-aco-100 rounded p-5 sm:p-6 shadow-sm">
+        <div>
+          <div class="font-sans text-lg font-semibold text-aco-900">Precisa de autonomia completa?</div>
+          <div class="text-sm text-aco-500 mt-1">Dimensionamos conforme o perfil de uso e a criticidade do seu caso.</div>
+        </div>
+        <a href="https://wa.me/5548998370848?text=Olá!%20Tenho%20interesse%20em%20Energia%20Solar%20Off-Grid."
+           target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 bg-green-brand hover:bg-green-dark text-white font-semibold px-6 py-3 rounded transition-all duration-300 shrink-0">
+          Solicitar projeto
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SERVIÇO 03 — MOBILIDADE ELÉTRICA (seção ESCURA)
+       ========================================================= -->
+  <section id="mobilidade" class="dark-section py-14 sm:py-20 lg:py-24 bg-aco-900 relative overflow-hidden">
+    <div class="absolute inset-0 tech-grid pointer-events-none opacity-40"></div>
+    <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-green-brand/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <div class="reveal mb-10 md:mb-12">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="h-px w-8 md:w-10 bg-green-brand"></div>
+          <span class="mono text-[10px] sm:text-xs text-green-light tracking-[0.2em] sm:tracking-[0.3em] uppercase">Serviço 03</span>
+        </div>
+        <h2 class="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight max-w-4xl">
+          Mobilidade Elétrica
+        </h2>
+        <p class="text-aco-300 text-base sm:text-lg mt-4 sm:mt-5 max-w-3xl">
+          Infraestrutura de recarga para veículos elétricos integrada ao sistema solar. Transforma energia gerada no telhado em quilômetros rodados sem custo marginal.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-aco-700 border border-aco-700 rounded overflow-hidden">
+
+        <div class="bg-aco-800 p-5 sm:p-6 md:p-7">
+          <div class="mono text-[10px] text-green-light tracking-[0.2em] uppercase mb-4">01 · O que entregamos</div>
+          <ul class="tech-list space-y-3 text-sm text-aco-200">
+            <li>Projeto elétrico específico para carregador EV</li>
+            <li>Dimensionamento integrado com sistema solar existente ou novo</li>
+            <li>Instalação de wallbox residencial ou comercial</li>
+            <li>Infraestrutura para múltiplos pontos de recarga (frotas, condomínios)</li>
+            <li>Integração com sistema de gestão de carga quando aplicável</li>
+          </ul>
+        </div>
+
+        <div class="bg-aco-800 p-5 sm:p-6 md:p-7">
+          <div class="mono text-[10px] text-green-light tracking-[0.2em] uppercase mb-4">02 · Aplicações</div>
+          <ul class="tech-list space-y-3 text-sm text-aco-200">
+            <li>Garagens residenciais com veículo elétrico</li>
+            <li>Condomínios com frota de veículos ou vagas compartilhadas</li>
+            <li>Empresas que operam frota corporativa elétrica</li>
+            <li>Estabelecimentos comerciais que oferecem recarga como amenidade</li>
+            <li>Centros logísticos em transição para frota elétrica</li>
+          </ul>
+        </div>
+
+        <div class="bg-aco-800 p-5 sm:p-6 md:p-7">
+          <div class="mono text-[10px] text-green-light tracking-[0.2em] uppercase mb-4">03 · Vantagem técnica</div>
+          <ul class="tech-list space-y-3 text-sm text-aco-200 mb-6">
+            <li>Custo marginal de recarga próximo de zero</li>
+            <li>Infraestrutura dimensionada para evolução futura</li>
+            <li>Proteções específicas para equipamento sensível</li>
+            <li>Compatível com os principais fabricantes de EV</li>
+          </ul>
+
+          <div class="pt-5 border-t border-aco-600">
+            <div class="mono text-[10px] text-green-light tracking-[0.2em] uppercase mb-2">Público-alvo</div>
+            <p class="text-sm text-aco-200">Proprietários de veículos elétricos, condomínios, empresas com frota e estabelecimentos que oferecem recarga como diferencial.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="reveal mt-8 md:mt-10 flex flex-wrap items-center justify-between gap-4 bg-aco-800 border border-aco-700 rounded p-5 sm:p-6">
+        <div>
+          <div class="font-sans text-lg font-semibold text-white">Vai integrar solar e carregador elétrico?</div>
+          <div class="text-sm text-aco-300 mt-1">Fazemos o dimensionamento integrado para rodar com energia própria.</div>
+        </div>
+        <a href="https://wa.me/5548998370848?text=Olá!%20Tenho%20interesse%20em%20Mobilidade%20Elétrica."
+           target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 bg-green-brand hover:bg-green-dark text-white font-semibold px-6 py-3 rounded transition-all duration-300 shrink-0">
+          Falar com especialista
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       APLICAÇÕES PRÁTICAS (seção CLARA)
+       ========================================================= -->
+  <section class="py-14 sm:py-20 lg:py-24 bg-white border-y border-aco-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="reveal mb-10 md:mb-14">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="h-px w-8 md:w-10 bg-green-brand"></div>
+          <span class="mono text-[10px] sm:text-xs text-green-brand tracking-[0.2em] sm:tracking-[0.3em] uppercase">Aplicações</span>
+        </div>
+        <h2 class="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-aco-900 leading-tight max-w-3xl">
+          Onde atuamos.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-aco-200 border border-aco-200 rounded overflow-hidden">
+
+        <article class="bg-white p-5 sm:p-6">
+          <div class="w-11 h-11 rounded bg-green-brand/10 border border-green-brand/30 flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-green-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h4 class="font-sans text-sm sm:text-base font-bold text-aco-900 mb-2">Residências</h4>
+          <p class="text-aco-500 text-sm">Casas em condomínios horizontais, com estrutura própria e consumo expressivo.</p>
+        </article>
+
+        <article class="bg-white p-5 sm:p-6">
+          <div class="w-11 h-11 rounded bg-green-brand/10 border border-green-brand/30 flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-green-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M2 20h20M4 20V8l8-4 8 4v12M8 12h8M8 16h8"/></svg>
+          </div>
+          <h4 class="font-sans text-sm sm:text-base font-bold text-aco-900 mb-2">Empresas de médio porte</h4>
+          <p class="text-aco-500 text-sm">Comércios, indústrias e serviços com consumo elétrico que justifica microgeração.</p>
+        </article>
+
+        <article class="bg-white p-5 sm:p-6">
+          <div class="w-11 h-11 rounded bg-green-brand/10 border border-green-brand/30 flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-green-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <h4 class="font-sans text-sm sm:text-base font-bold text-aco-900 mb-2">Rural & remoto</h4>
+          <p class="text-aco-500 text-sm">Propriedades rurais, sítios e locais sem rede elétrica regular com necessidade de autonomia.</p>
+        </article>
+
+        <article class="bg-white p-5 sm:p-6">
+          <div class="w-11 h-11 rounded bg-green-brand/10 border border-green-brand/30 flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-green-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <h4 class="font-sans text-sm sm:text-base font-bold text-aco-900 mb-2">Mobilidade EV</h4>
+          <p class="text-aco-500 text-sm">Carregadores residenciais, condomínios e frotas corporativas elétricas.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CTA FINAL / CONTATO (seção ESCURA)
+       ========================================================= -->
+  <section id="contato" class="dark-section py-14 sm:py-20 lg:py-24 bg-aco-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="reveal mb-10 md:mb-14">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="h-px w-8 md:w-10 bg-green-brand"></div>
+          <span class="mono text-[10px] sm:text-xs text-green-light tracking-[0.2em] sm:tracking-[0.3em] uppercase">Contato</span>
+        </div>
+        <h2 class="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight max-w-3xl">
+          Pronto para começar o seu projeto solar?
+        </h2>
+        <p class="text-aco-300 text-base sm:text-lg mt-4 sm:mt-5 max-w-2xl">
+          Compartilhe o perfil de consumo ou o escopo do projeto. Dimensionamos a solução ideal.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-aco-700 border border-aco-700 rounded overflow-hidden">
+
+        <a href="https://wa.me/5548998370848?text=Olá!%20Vim%20pelo%20site%20Sistemas%20Solares."
+           target="_blank" rel="noopener"
+           class="reveal bg-aco-800 hover:bg-aco-700 p-6 sm:p-7 md:p-8 transition-colors duration-300 group">
+          <div class="w-11 h-11 rounded bg-whats/10 border border-whats/30 flex items-center justify-center mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-whats" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div class="mono text-[10px] text-aco-400 tracking-[0.2em] uppercase mb-2">WhatsApp</div>
+          <div class="font-sans text-xl font-bold text-white mb-2 group-hover:text-whats transition-colors">(48) 99837-0848</div>
+          <div class="text-aco-300 text-sm">Resposta técnica em horário comercial</div>
+        </a>
+
+        <a href="mailto:contato@masterss.com.br?subject=Sistemas Solares — Contato pelo site"
+           class="reveal bg-aco-800 hover:bg-aco-700 p-6 sm:p-7 md:p-8 transition-colors duration-300 group">
+          <div class="w-11 h-11 rounded bg-green-brand/10 border border-green-brand/30 flex items-center justify-center mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-green-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="mono text-[10px] text-aco-400 tracking-[0.2em] uppercase mb-2">E-mail</div>
+          <div class="font-sans text-xl font-bold text-white mb-2 group-hover:text-green-light transition-colors break-all">contato@masterss.com.br</div>
+          <div class="text-aco-300 text-sm">Para escopos técnicos detalhados</div>
+        </a>
+
+        <div class="reveal bg-aco-800 p-6 sm:p-7 md:p-8">
+          <div class="w-11 h-11 rounded bg-aco-600 border border-aco-500 flex items-center justify-center mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-aco-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="mono text-[10px] text-aco-400 tracking-[0.2em] uppercase mb-2">Localização</div>
+          <div class="font-sans text-xl font-bold text-white mb-2">Grande Florianópolis</div>
+          <div class="text-aco-300 text-sm">Santa Catarina · Atendimento nacional</div>
+        </div>
+
+      </div>
+
+      <div class="reveal mt-8 md:mt-10 text-center">
+        <a href="https://wa.me/5548998370848?text=Olá!%20Gostaria%20de%20conversar%20sobre%20um%20projeto%20solar."
+           target="_blank" rel="noopener"
+           class="inline-flex items-center gap-3 bg-green-brand hover:bg-green-dark text-white font-semibold text-sm sm:text-base px-6 sm:px-10 py-4 sm:py-5 rounded transition-all duration-300 w-full sm:w-auto justify-center">
+          Iniciar conversa agora
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       RODAPÉ (idêntico ao do index/seguranca)
+       ========================================================= -->
+  <footer class="bg-aco-900 border-t border-aco-700 py-10 sm:py-12 lg:py-14 dark-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 mb-8 sm:mb-10">
+        <div class="sm:col-span-2 md:col-span-2">
+          <div class="flex items-center gap-3 mb-4">
+            <img src="imagens/logo-sem-fundo.png" alt="Master" class="h-12 w-auto filter brightness-110"/>
+            <div class="leading-tight">
+              <div class="font-sans text-xl font-bold text-white">MASTER</div>
+              <div class="mono text-[10px] font-medium text-aco-300 tracking-[0.2em] -mt-0.5">ENGENHARIA APLICADA</div>
+            </div>
+          </div>
+          <p class="text-aco-300 text-sm leading-relaxed max-w-md">
+            Projetos técnicos em Segurança Eletrônica e Sistemas Solares, com assinatura de engenheiros habilitados e certificação dos principais fabricantes do mercado.
+          </p>
+        </div>
+        <div>
+          <div class="mono text-[10px] text-aco-400 tracking-[0.2em] uppercase mb-4">Divisões</div>
+          <ul class="space-y-2 text-sm text-aco-300">
+            <li><a href="seguranca.html" class="hover:text-blue-light transition-colors">Soluções em Segurança</a></li>
+            <li><a href="solar.html"     class="hover:text-green-light transition-colors">Sistemas Solares</a></li>
+            <li><a href="index.html#empresa" class="hover:text-aco-100 transition-colors">A Empresa</a></li>
+            <li><a href="index.html#projetos" class="hover:text-aco-100 transition-colors">Projetos</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="mono text-[10px] text-aco-400 tracking-[0.2em] uppercase mb-4">Contato</div>
+          <ul class="space-y-2 text-sm text-aco-300">
+            <li><a href="https://wa.me/5548998370848" target="_blank" rel="noopener" class="hover:text-aco-100 transition-colors">(48) 99837-0848</a></li>
+            <li><a href="mailto:contato@masterss.com.br" class="hover:text-aco-100 transition-colors break-all">contato@masterss.com.br</a></li>
+            <li>Grande Florianópolis · SC</li>
+            <li>Atendimento nacional</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-aco-700 pt-6 space-y-3">
+        <p class="text-xs text-aco-400 leading-relaxed text-justify max-w-5xl">
+          Todas as informações, projetos técnicos e materiais apresentados neste site são de autoria e propriedade exclusiva da Master. A reprodução, cópia ou uso comercial não autorizado é vedado pela Lei de Direitos Autorais (Lei 9.610/98). Marcas de fabricantes eventualmente referenciadas pertencem aos seus respectivos detentores de direitos.
+        </p>
+        <p class="text-xs text-aco-400">
+          © 2026 Master · Engenharia Aplicada. Todos os direitos reservados.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante WhatsApp -->
+  <a href="https://wa.me/5548998370848?text=Olá!%20Vim%20pelo%20site" target="_blank" rel="noopener" aria-label="WhatsApp"
+     class="pulse-ring fixed bottom-6 right-6 z-40 w-14 h-14 md:w-16 md:h-16 bg-whats hover:bg-green-600 text-white rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-110">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 md:w-7 md:h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  </a>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => { hamburger.classList.toggle('open'); mobileMenu.classList.toggle('open'); });
+    mobileMenu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => { hamburger.classList.remove('open'); mobileMenu.classList.remove('open'); }));
+
+    // Lottie: carrega animação + relógio + pausa por viewport
+    const heroAnim = document.getElementById('hero-anim-solar');
+    const lottieContainer = document.getElementById('lottie-hero-solar');
+    let lottieAnim = null;
+
+    if (lottieContainer && typeof lottie !== 'undefined') {
+      lottieAnim = lottie.loadAnimation({
+        container: lottieContainer,
+        renderer: 'svg',
+        loop: true,
+        autoplay: true,
+        path: 'imagens/animacoes/solar.json'
+      });
+      lottieAnim.addEventListener('data_failed', () => {
+        console.error('Erro ao carregar imagens/animacoes/solar.json');
+      });
+    }
+
+    if (heroAnim) {
+      // Pausa animação quando sai da viewport
+      const heroObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            if (lottieAnim) lottieAnim.play();
+          } else {
+            if (lottieAnim) lottieAnim.pause();
+          }
+        });
+      }, { threshold: 0.15 });
+      heroObs.observe(heroAnim);
+    }
+
+    const obs = new IntersectionObserver((entries) => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }), { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>

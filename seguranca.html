@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <title>Soluções em Segurança — Master Engenharia Aplicada</title>
+  <meta name="description" content="Divisão de Segurança Eletrônica da Master: Consultoria de Engenharia de Aplicação, CFTV avançado com recursos forenses e Bootcamp Técnico. Projetos com assinatura de engenheiros." />
+
+  <meta property="og:site_name" content="Master" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.masterss.com.br/seguranca.html" />
+  <meta property="og:title" content="Soluções em Segurança — Master Engenharia Aplicada" />
+  <meta property="og:description" content="Consultoria técnica, CFTV avançado com recursos forenses e capacitação para distribuidoras, integradores e clientes de médio e grande porte." />
+  <meta property="og:image" content="https://www.masterss.com.br/imagens/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/png" href="imagens/logo-sem-fundo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          'aco-900': '#0A0E1A', 'aco-800': '#0F1623', 'aco-700': '#1A2332',
+          'aco-600': '#2A3444', 'aco-500': '#3D4A5F', 'aco-400': '#6B7A91',
+          'aco-300': '#A3AFC2', 'aco-200': '#D5DBE4', 'aco-100': '#EEF1F5', 'aco-50': '#F7F9FB',
+          'blue-brand': '#1E6BC6', 'blue-light': '#4A90D9', 'blue-dark': '#154A8B',
+          'green-brand': '#2E8B57', 'green-light': '#3FA76A', 'green-dark': '#206341',
+          'whats': '#25D366',
+        },
+        fontFamily: {
+          'sans': ['"IBM Plex Sans"', 'sans-serif'],
+          'mono': ['"IBM Plex Mono"', 'monospace'],
+        },
+      }},
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      color: #D5DBE4;
+      background: #0A0E1A;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4 { font-family: 'IBM Plex Sans', sans-serif; letter-spacing: -0.02em; font-weight: 600; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .menu-blur { backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px); }
+
+    .tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .scan-lines {
+      background-image: repeating-linear-gradient(
+        0deg, transparent, transparent 2px,
+        rgba(255,255,255,0.008) 2px, rgba(255,255,255,0.008) 4px
+      );
+    }
+
+    .accent-bar {
+      position: relative;
+    }
+    .accent-bar::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.3em;
+      bottom: 0.3em;
+      width: 3px;
+      background: #1E6BC6;
+    }
+
+    .pulse-ring::before {
+      content: ''; position: absolute; inset: -6px;
+      border-radius: 9999px;
+      background: rgba(37, 211, 102, 0.4);
+      animation: pulseRing 2s ease-out infinite;
+      z-index: -1;
+    }
+    @keyframes pulseRing {
+      0%   { transform: scale(0.95); opacity: 0.7; }
+      100% { transform: scale(1.4);  opacity: 0;   }
+    }
+
+    .mobile-menu { max-height: 0; overflow: hidden; transition: max-height 400ms ease; }
+    .mobile-menu.open { max-height: 520px; }
+    .hamburger span { transition: all 300ms ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Bullets técnicos: traço antes de cada item */
+    .tech-list li {
+      position: relative;
+      padding-left: 1.4em;
+    }
+    .tech-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.75em;
+      width: 10px;
+      height: 1px;
+      background: #4A90D9;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb a { color: #A3AFC2; transition: color 200ms; }
+    .breadcrumb a:hover { color: #4A90D9; }
+    .breadcrumb .separator { color: #3D4A5F; margin: 0 0.5rem; }
+    .breadcrumb .current { color: #4A90D9; }
+
+    /* ========== BLUEPRINT SEGURANÇA ========== */
+    @keyframes blink-op {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.35; }
+    }
+    .anim-blink { animation: blink-op 1.8s ease-in-out infinite; }
+
+    /* Cones de visão das câmeras pulsando */
+    @keyframes vision-pulse {
+      0%, 100% { opacity: 0.1; }
+      50%      { opacity: 0.22; }
+    }
+    .anim-vision-1 { animation: vision-pulse 3s ease-in-out infinite; }
+    .anim-vision-2 { animation: vision-pulse 3s ease-in-out infinite; animation-delay: 0.75s; }
+    .anim-vision-3 { animation: vision-pulse 3s ease-in-out infinite; animation-delay: 1.5s; }
+    .anim-vision-4 { animation: vision-pulse 3s ease-in-out infinite; animation-delay: 2.25s; }
+
+    /* Pulsos saindo da central */
+    @keyframes pulse-ring-seg {
+      0%   { r: 8; opacity: 0.6; }
+      100% { r: 60; opacity: 0; }
+    }
+    .anim-pulse-ring { animation: pulse-ring-seg 3s ease-out infinite; }
+    .anim-pulse-ring.p2 { animation-delay: 1.5s; }
+
+    /* Pausar quando fora da viewport */
+    .hero-anim-paused .anim-blink,
+    .hero-anim-paused .anim-vision-1,
+    .hero-anim-paused .anim-vision-2,
+    .hero-anim-paused .anim-vision-3,
+    .hero-anim-paused .anim-vision-4,
+    .hero-anim-paused .anim-pulse-ring,
+    .hero-anim-paused .anim-flow {
+      animation-play-state: paused;
+    }
+
+    /* ========== CONTAINER LOTTIE ========== */
+    .lottie-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lottie-container svg {
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
+    }
+  </style>
+
+  <!-- Lottie Web (biblioteca oficial via CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+</head>
+
+<body class="bg-aco-900">
+
+  <!-- =========================================================
+       MENU FIXO
+       ========================================================= -->
+  <header class="fixed top-0 left-0 right-0 z-50 menu-blur bg-aco-900/85 border-b border-aco-700/60">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+
+      <a href="index.html" class="flex items-center gap-2 sm:gap-3 group">
+        <img src="imagens/logo-sem-fundo.png" alt="Master" class="h-8 sm:h-10 md:h-12 w-auto filter brightness-110"/>
+        <div class="hidden sm:block leading-tight">
+          <div class="font-sans text-base md:text-lg font-bold text-white tracking-tight">MASTER</div>
+          <div class="mono text-[9px] md:text-[10px] font-medium text-aco-300 tracking-[0.2em] -mt-0.5">ENGENHARIA APLICADA</div>
+        </div>
+      </a>
+
+      <ul class="hidden lg:flex items-center gap-7">
+        <li><a href="index.html"            class="text-aco-100 text-sm font-medium hover:text-blue-light transition-colors">Início</a></li>
+        <li><a href="index.html#empresa"    class="text-aco-100 text-sm font-medium hover:text-blue-light transition-colors">A Empresa</a></li>
+        <li><a href="seguranca.html"        class="text-blue-light text-sm font-semibold border-b-2 border-blue-brand pb-6 -mb-6">Soluções em Segurança</a></li>
+        <li><a href="solar.html"            class="text-aco-100 text-sm font-medium hover:text-blue-light transition-colors">Sistemas Solares</a></li>
+        <li><a href="index.html#projetos"   class="text-aco-100 text-sm font-medium hover:text-blue-light transition-colors">Projetos</a></li>
+        <li><a href="#contato"              class="text-aco-100 text-sm font-medium hover:text-blue-light transition-colors">Contato</a></li>
+      </ul>
+
+      <!-- Seletor de idioma (bandeira dos EUA = versão em inglês) -->
+      <a href="en/security.html"
+         class="hidden lg:flex items-center justify-center w-9 h-9 rounded border border-aco-600 hover:border-blue-light transition-colors mr-2"
+         aria-label="View English version" title="English">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="14" viewBox="0 0 20 14">
+          <rect width="20" height="14" fill="#B22234" rx="1"/>
+          <path d="M0 1.5h20M0 3.5h20M0 5.5h20M0 7.5h20M0 9.5h20M0 11.5h20" stroke="#fff" stroke-width="1"/>
+          <rect width="9" height="7.5" fill="#3C3B6E"/>
+        </svg>
+      </a>
+
+      <a href="https://wa.me/5548998370848?text=Olá!%20Vim%20pelo%20site%20Master%20Soluções%20em%20Segurança."
+         target="_blank" rel="noopener"
+         class="hidden lg:inline-flex items-center gap-2 bg-blue-brand hover:bg-blue-dark text-white text-sm font-semibold px-5 py-2.5 rounded transition-all duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Falar com especialista
+      </a>
+
+      <button id="hamburger" class="lg:hidden hamburger flex flex-col justify-center items-center w-10 h-10 gap-1.5" aria-label="Menu">
+        <span class="w-6 h-0.5 bg-aco-100"></span>
+        <span class="w-6 h-0.5 bg-aco-100"></span>
+        <span class="w-6 h-0.5 bg-aco-100"></span>
+      </button>
+    </nav>
+
+    <div id="mobileMenu" class="mobile-menu lg:hidden bg-aco-800 border-t border-aco-700">
+      <ul class="flex flex-col px-6 py-4 gap-1">
+        <li><a href="index.html"            class="block py-3 text-aco-100 font-medium border-b border-aco-700">Início</a></li>
+        <li><a href="index.html#empresa"    class="block py-3 text-aco-100 font-medium border-b border-aco-700">A Empresa</a></li>
+        <li><a href="seguranca.html"        class="block py-3 text-blue-light font-semibold border-b border-aco-700">Soluções em Segurança</a></li>
+        <li><a href="solar.html"            class="block py-3 text-aco-100 font-medium border-b border-aco-700">Sistemas Solares</a></li>
+        <li><a href="index.html#projetos"   class="block py-3 text-aco-100 font-medium border-b border-aco-700">Projetos</a></li>
+        <li><a href="#contato"              class="block py-3 text-aco-100 font-medium border-b border-aco-700">Contato</a></li>
+        <li class="pt-3">
+          <a href="https://wa.me/5548998370848" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-blue-brand text-white font-semibold px-5 py-3 rounded">
+            Falar no WhatsApp
+          </a>
+        </li>
+        <!-- Seletor de idioma no menu mobile -->
+        <li class="pt-2">
+          <a href="en/security.html"
+             class="flex items-center justify-center gap-2 text-aco-300 text-sm py-2 border border-aco-700 rounded">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="14" viewBox="0 0 20 14">
+              <rect width="20" height="14" fill="#B22234" rx="1"/>
+              <path d="M0 1.5h20M0 3.5h20M0 5.5h20M0 7.5h20M0 9.5h20M0 11.5h20" stroke="#fff" stroke-width="1"/>
+              <rect width="9" height="7.5" fill="#3C3B6E"/>
+            </svg>
+            English version
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO
+       ========================================================= -->
+  <section class="relative pt-24 pb-12 sm:pt-28 sm:pb-16 md:pt-40 md:pb-24 overflow-hidden bg-aco-900">
+    <div class="absolute inset-0 tech-grid pointer-events-none"></div>
+    <div class="absolute inset-0 scan-lines pointer-events-none"></div>
+    <div class="absolute top-0 right-0 w-[700px] h-[700px] bg-blue-brand/8 rounded-full blur-[120px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb mono text-[10px] sm:text-xs tracking-wider mb-6 sm:mb-10 reveal">
+        <a href="index.html">INÍCIO</a>
+        <span class="separator">/</span>
+        <span class="current">SOLUÇÕES EM SEGURANÇA</span>
+      </nav>
+
+      <!-- 2 colunas: texto + blueprint -->
+      <div class="grid lg:grid-cols-5 gap-8 md:gap-10 lg:gap-16 items-center">
+
+        <!-- COLUNA ESQUERDA: texto + CTAs -->
+        <div class="lg:col-span-3 order-1">
+
+          <!-- Marcador -->
+          <div class="reveal mb-6 md:mb-8 flex items-center gap-3">
+            <div class="h-px w-10 md:w-12 bg-blue-brand"></div>
+            <span class="mono text-[10px] sm:text-xs text-blue-light tracking-[0.2em] sm:tracking-[0.3em] uppercase">Divisão de Segurança Eletrônica</span>
+          </div>
+
+          <h1 class="reveal font-sans text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.1] mb-5 md:mb-6 tracking-tight">
+            Engenharia de aplicação <span class="text-blue-light">em Segurança Eletrônica</span>.
+          </h1>
+
+          <p class="reveal text-base sm:text-lg md:text-xl text-aco-300 max-w-2xl mb-8 md:mb-10 leading-relaxed">
+            Especificação técnica, CFTV avançado com recursos forenses e capacitação de equipes para distribuidoras, integradores e clientes de médio e grande porte. Projetos com registro junto aos fabricantes.
+          </p>
+
+          <!-- CTAs -->
+          <div class="reveal flex flex-col sm:flex-row gap-3">
+            <a href="#consultoria"
+               class="inline-flex items-center justify-between gap-4 sm:gap-6 bg-blue-brand hover:bg-blue-dark text-white font-semibold px-5 sm:px-6 py-3.5 sm:py-4 rounded transition-all duration-300 w-full sm:w-auto sm:min-w-[260px]">
+              <span class="text-sm sm:text-base">Explorar os serviços</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="5 12 12 19 19 12"/></svg>
+            </a>
+            <a href="https://wa.me/5548998370848?text=Olá!%20Gostaria%20de%20conversar%20sobre%20um%20projeto%20de%20segurança%20eletrônica."
+               target="_blank" rel="noopener"
+               class="inline-flex items-center justify-between gap-4 sm:gap-6 bg-transparent border border-aco-500 hover:border-blue-light text-white font-semibold px-5 sm:px-6 py-3.5 sm:py-4 rounded transition-all duration-300 w-full sm:w-auto sm:min-w-[260px]">
+              <span class="text-sm sm:text-base">Falar com especialista</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- COLUNA DIREITA: blueprint de Segurança -->
+        <div class="reveal lg:col-span-2 order-2">
+          <div id="hero-anim-seg" class="relative w-full aspect-square max-w-[280px] sm:max-w-[380px] md:max-w-[420px] lg:max-w-[460px] mx-auto">
+
+            <div class="absolute inset-0 border border-aco-600 rounded bg-aco-800/40 backdrop-blur-sm overflow-hidden">
+
+              <!-- Cabeçalho -->
+              <div class="absolute top-0 left-0 right-0 flex items-center justify-between px-4 py-2.5 border-b border-aco-700 bg-aco-900/60 z-20">
+                <div class="flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#4A90D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  </svg>
+                  <span class="mono text-[9px] text-aco-300 tracking-[0.2em] uppercase">Divisão · Segurança Eletrônica</span>
+                </div>
+              </div>
+
+              <!-- Lottie: animação carregada do JSON externo -->
+              <div id="lottie-hero-seg" class="absolute inset-0 lottie-container" style="padding-top: 40px; padding-bottom: 36px;"></div>
+
+              <!-- Rodapé -->
+              <div class="absolute bottom-0 left-0 right-0 flex items-center justify-center px-4 py-2 border-t border-aco-700 bg-aco-900/80 z-10">
+                <div class="flex items-center gap-3">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-light anim-blink"></span>
+                    <span class="mono text-[9px] text-aco-300 tracking-wider uppercase">CFTV</span>
+                  </div>
+                  <span class="mono text-[9px] text-aco-500">·</span>
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-light"></span>
+                    <span class="mono text-[9px] text-aco-300 tracking-wider uppercase">Perímetro</span>
+                  </div>
+                  <span class="mono text-[9px] text-aco-500">·</span>
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-light"></span>
+                    <span class="mono text-[9px] text-aco-300 tracking-wider uppercase">IA Forense</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SOBRE A DIVISÃO
+       ========================================================= -->
+  <section class="py-14 sm:py-20 lg:py-24 bg-aco-800 border-y border-aco-700">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="reveal mb-10 md:mb-14">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="h-px w-8 md:w-10 bg-blue-brand"></div>
+          <span class="mono text-[10px] sm:text-xs text-blue-light tracking-[0.2em] sm:tracking-[0.3em] uppercase">Sobre a divisão</span>
+        </div>
+        <h2 class="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight max-w-3xl">
+          Projetos que resistem à operação real.
+        </h2>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-8 md:gap-10 lg:gap-14">
+
+        <!-- Coluna texto -->
+        <div class="reveal lg:col-span-2 space-y-5 md:space-y-6 text-aco-300 text-sm sm:text-base leading-relaxed">
+          <p class="accent-bar pl-5 text-base sm:text-lg text-aco-100">
+            A divisão de <strong class="text-white">Soluções em Segurança</strong> da Master é especializada em projetos de segurança eletrônica de <strong class="text-white">médio e grande porte</strong>, com negociações B2B junto a distribuidoras e integradores, e B2C junto a clientes finais corporativos e condomínios de alto padrão.
+          </p>
+          <p>
+            Cada projeto nasce da análise técnica criteriosa do cenário, não de catálogos genéricos. Nossa equipe conta com profissionais certificados pelos principais fabricantes do setor (CFTV IP, controle de acesso, perímetro, detecção) e engenheiros habilitados responsáveis pela assinatura dos projetos civis e elétricos, com ART emitida.
+          </p>
+          <p>
+            Além da especificação e da entrega, oferecemos <strong class="text-white">suporte técnico contínuo</strong> ao integrador, registro de projeto junto aos fabricantes para proteção de margem comercial e treinamentos operacionais in-company para que a equipe do cliente opere a solução com autonomia.
+          </p>
+        </div>
+
+        <!-- Coluna lateral: perfis atendidos -->
+        <div class="reveal bg-aco-700 border border-aco-600 rounded">
+          <div class="p-6 border-b border-aco-600">
+            <div class="mono text-[10px] text-aco-400 tracking-[0.2em] uppercase mb-1">Para quem</div>
+            <h3 class="font-sans text-xl font-bold text-white">Perfis atendidos</h3>
+          </div>
+          <ul class="divide-y divide-aco-600">
+            <li class="p-5">
+              <div class="text-aco-100 text-sm font-semibold mb-1">Distribuidoras</div>
+              <div class="text-aco-400 text-xs">Representação técnica, suporte a canal, especificação para equipe comercial</div>
+            </li>
+            <li class="p-5">
+              <div class="text-aco-100 text-sm font-semibold mb-1">Integradores</div>
+              <div class="text-aco-400 text-xs">Consultoria de projeto, registro junto a fabricantes, backup técnico em pré e pós-venda</div>
+            </li>
+            <li class="p-5">
+              <div class="text-aco-100 text-sm font-semibold mb-1">Clientes finais B2B</div>
+              <div class="text-aco-400 text-xs">Indústrias, redes de varejo, condomínios corporativos, logística</div>
+            </li>
+            <li class="p-5">
+              <div class="text-aco-100 text-sm font-semibold mb-1">Condomínios de alto padrão</div>
+              <div class="text-aco-400 text-xs">Perímetro, CFTV, controle de acesso veicular e de pedestres, portaria remota</div>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SERVIÇO 01 — CONSULTORIA
+       ========================================================= -->
+  <section id="consultoria" class="py-14 sm:py-20 lg:py-24 bg-aco-900 relative overflow-hidden">
+    <div class="absolute inset-0 tech-grid pointer-events-none opacity-40"></div>
+    <div class="absolute top-0 left-0 w-[500px] h-[500px] bg-blue-brand/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <!-- Header do serviço -->
+      <div class="reveal mb-10 md:mb-12">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="h-px w-8 md:w-10 bg-blue-brand"></div>
+          <span class="mono text-[10px] sm:text-xs text-blue-light tracking-[0.2em] sm:tracking-[0.3em] uppercase">Serviço 01</span>
+        </div>
+        <h2 class="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight max-w-4xl">
+          Consultoria de Engenharia de Aplicação
+        </h2>
+        <p class="text-aco-300 text-base sm:text-lg mt-4 sm:mt-5 max-w-3xl">
+          Auxiliamos distribuidores e integradores a especificarem a solução técnica correta para cada cliente final, do dimensionamento à proteção comercial.
+        </p>
+      </div>
+
+      <!-- Grid denso: descrição + bullets + metadados -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-aco-700 border border-aco-700 rounded overflow-hidden">
+
+        <!-- Coluna 1: Como funciona -->
+        <div class="bg-aco-800 p-5 sm:p-6 md:p-7">
+          <div class="mono text-[10px] text-blue-light tracking-[0.2em] uppercase mb-4">01 · Como funciona</div>
+          <ul class="tech-list space-y-3 text-sm text-aco-200">
+            <li>Levantamento técnico do cenário do cliente (planta, topologia de rede, perímetro)</li>
+            <li>Dimensionamento das câmeras IP, storage, servidores, infraestrutura e cabeamento</li>
+            <li>Especificação de modelo exato por fabricante, com justificativa técnica</li>
+            <li>Memorial descritivo completo e lista de materiais formatada para orçamento</li>
+            <li>Registro do projeto junto ao fabricante para proteger a margem do integrador</li>
+          </ul>
+        </div>
+
+        <!-- Coluna 2: Aplicações típicas -->
+        <div class="bg-aco-800 p-5 sm:p-6 md:p-7">
+          <div class="mono text-[10px] text-blue-light tracking-[0.2em] uppercase mb-4">02 · Aplicações típicas</div>
+          <ul class="tech-list space-y-3 text-sm text-aco-200">
+            <li>Projetos corporativos com mais de 50 câmeras IP</li>
+            <li>Condomínios horizontais e verticais de médio e grande porte</li>
+            <li>Centros logísticos, indústrias e galpões</li>
+            <li>Redes de varejo com múltiplas unidades padronizadas</li>
+            <li>Perímetros com detecção por analítico e integração com rondas</li>
+          </ul>
+        </div>
+
+        <!-- Coluna 3: Entrega + público -->
+        <div class="bg-aco-800 p-5 sm:p-6 md:p-7">
+          <div class="mono text-[10px] text-blue-light tracking-[0.2em] uppercase mb-4">03 · Entrega</div>
+          <ul class="tech-list space-y-3 text-sm text-aco-200 mb-6">
+            <li>Documento técnico formal com ART</li>
+            <li>Planilha de materiais pronta para cotação</li>
+            <li>Diagramas unifilares e topologia de rede</li>
+            <li>Comprovação de registro no fabricante</li>
+          </ul>
+
+          <div class="pt-5 border-t border-aco-600">
+            <div class="mono text-[10px] text-blue-light tracking-[0.2em] uppercase mb-2">Público-alvo</div>
+            <p class="text-sm text-aco-200">Distribuidoras, integradores de segurança e empresas de projeto que precisam de respaldo técnico especializado.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CTA linha -->
+      <div class="reveal mt-8 md:mt-10 flex flex-wrap items-center justify-between gap-4 bg-aco-800 border border-aco-700 rounded p-5 sm:p-6">
+        <div>
+          <div class="font-sans text-lg font-semibold text-white">Precisa de respaldo técnico para um projeto específico?</div>
+          <div class="text-sm text-aco-300 mt-1">Nossa equipe retorna com uma proposta de consultoria em até 48h.</div>
+        </div>
+        <a href="https://wa.me/5548998370848?text=Olá!%20Tenho%20interesse%20em%20Consultoria%20de%20Engenharia%20de%20Aplicação."
+           target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 bg-blue-brand hover:bg-blue-dark text-white font-semibold px-6 py-3 rounded transition-all duration-300 shrink-0">
+          Solicitar consultoria
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SERVIÇO 02 — CFTV FORENSE
+       ========================================================= -->
+  <section id="cftv" class="py-14 sm:py-20 lg:py-24 bg-aco-800 border-y border-aco-700 relative overflow-hidden">
+    <div class="absolute inset-0 tech-grid pointer-events-none opacity-40"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <div class="reveal mb-10 md:mb-12">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="h-px w-8 md:w-10 bg-blue-brand"></div>
+          <span class="mono text-[10px] sm:text-xs text-blue-light tracking-[0.2em] sm:tracking-[0.3em] uppercase">Serviço 02</span>
+        </div>
+        <h2 class="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight max-w-4xl">
+          CFTV Avançado com Recursos Forenses
+        </h2>
+        <p class="text-aco-300 text-base sm:text-lg mt-4 sm:mt-5 max-w-3xl">
+          Transformamos sistemas tradicionais de monitoramento em ferramentas inteligentes de investigação, com busca por região de interesse e pesquisa por texto nas gravações.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-aco-700 border border-aco-700 rounded overflow-hidden">
+
+        <div class="bg-aco-900 p-5 sm:p-6 md:p-7">
+          <div class="mono text-[10px] text-blue-light tracking-[0.2em] uppercase mb-4">01 · Recursos técnicos</div>
+          <ul class="tech-list space-y-3 text-sm text-aco-200">
+            <li><strong class="text-white">Busca por região de interesse (ROI):</strong> selecione uma área da imagem e recupere todos os eventos que ocorreram naquele ponto</li>
+            <li><strong class="text-white">Pesquisa por texto informativo:</strong> busca por placas, cores de veículos, características de pessoas e objetos</li>
+            <li><strong class="text-white">Analítica embarcada:</strong> detecção de linha, intrusão, contagem de pessoas e veículos</li>
+            <li><strong class="text-white">Cross-camera tracking:</strong> rastreamento de um alvo entre câmeras diferentes</li>
+            <li><strong class="text-white">Metadados estruturados:</strong> cada evento é indexado para busca em segundos</li>
+          </ul>
+        </div>
+
+        <div class="bg-aco-900 p-5 sm:p-6 md:p-7">
+          <div class="mono text-[10px] text-blue-light tracking-[0.2em] uppercase mb-4">02 · Aplicações críticas</div>
+          <ul class="tech-list space-y-3 text-sm text-aco-200">
+            <li>Investigação pós-ocorrência em até 1/10 do tempo</li>
+            <li>Perícia e produção de prova técnica para autoridades</li>
+            <li>Gestão de perdas em redes de varejo e logística</li>
+            <li>Compliance de segurança em indústrias</li>
+            <li>Monitoramento proativo em grandes perímetros corporativos</li>
+          </ul>
+        </div>
+
+        <div class="bg-aco-900 p-5 sm:p-6 md:p-7">
+          <div class="mono text-[10px] text-blue-light tracking-[0.2em] uppercase mb-4">03 · Como entregamos</div>
+          <ul class="tech-list space-y-3 text-sm text-aco-200 mb-6">
+            <li>Diagnóstico do CFTV instalado</li>
+            <li>Plano de upgrade com retrofit quando aplicável</li>
+            <li>Projeto do novo sistema forense</li>
+            <li>Implantação, configuração e handover</li>
+          </ul>
+
+          <div class="pt-5 border-t border-aco-700">
+            <div class="mono text-[10px] text-blue-light tracking-[0.2em] uppercase mb-2">Público-alvo</div>
+            <p class="text-sm text-aco-200">Clientes finais com sistema de CFTV legado que precisam elevar a capacidade de resposta e investigação, sem substituir todo o parque instalado.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="reveal mt-8 md:mt-10 flex flex-wrap items-center justify-between gap-4 bg-aco-900 border border-aco-700 rounded p-5 sm:p-6">
+        <div>
+          <div class="font-sans text-lg font-semibold text-white">Quer avaliar o potencial forense do seu CFTV atual?</div>
+          <div class="text-sm text-aco-300 mt-1">Fazemos diagnóstico técnico presencial ou remoto conforme o escopo.</div>
+        </div>
+        <a href="https://wa.me/5548998370848?text=Olá!%20Tenho%20interesse%20em%20CFTV%20Avançado%20com%20Recursos%20Forenses."
+           target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 bg-blue-brand hover:bg-blue-dark text-white font-semibold px-6 py-3 rounded transition-all duration-300 shrink-0">
+          Solicitar diagnóstico
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SERVIÇO 03 — BOOTCAMP
+       ========================================================= -->
+  <section id="bootcamp" class="py-14 sm:py-20 lg:py-24 bg-aco-900 relative overflow-hidden">
+    <div class="absolute inset-0 tech-grid pointer-events-none opacity-40"></div>
+    <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-blue-brand/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <div class="reveal mb-10 md:mb-12">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="h-px w-8 md:w-10 bg-blue-brand"></div>
+          <span class="mono text-[10px] sm:text-xs text-blue-light tracking-[0.2em] sm:tracking-[0.3em] uppercase">Serviço 03</span>
+        </div>
+        <h2 class="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight max-w-4xl">
+          Bootcamp Técnico e Operacional
+        </h2>
+        <p class="text-aco-300 text-base sm:text-lg mt-4 sm:mt-5 max-w-3xl">
+          Capacitamos operadores de monitoramento, técnicos de instalação e equipes de integradores para dominar sistemas de segurança eletrônica — não só usar.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-aco-700 border border-aco-700 rounded overflow-hidden">
+
+        <!-- Trilha operacional -->
+        <div class="bg-aco-800 p-5 sm:p-6 md:p-7">
+          <div class="mono text-[10px] text-blue-light tracking-[0.2em] uppercase mb-4">Trilha operacional</div>
+          <h3 class="font-sans text-lg font-bold text-white mb-3">Para operadores de monitoramento</h3>
+          <ul class="tech-list space-y-3 text-sm text-aco-200">
+            <li>Fluxos ágeis de busca por eventos</li>
+            <li>Protocolos de resposta a incidentes</li>
+            <li>Comunicação com cliente final e autoridades</li>
+            <li>Documentação de ocorrências para auditoria</li>
+            <li>Uso avançado de recursos forenses</li>
+          </ul>
+        </div>
+
+        <!-- Trilha técnica -->
+        <div class="bg-aco-800 p-5 sm:p-6 md:p-7">
+          <div class="mono text-[10px] text-blue-light tracking-[0.2em] uppercase mb-4">Trilha técnica</div>
+          <h3 class="font-sans text-lg font-bold text-white mb-3">Para técnicos e integradores</h3>
+          <ul class="tech-list space-y-3 text-sm text-aco-200">
+            <li>Topologia IP e segmentação de rede CFTV</li>
+            <li>Instalação e comissionamento de câmeras IP</li>
+            <li>Configuração de analíticas e metadados</li>
+            <li>Troubleshooting de VMS e storage</li>
+            <li>Boas práticas de infra, cabeamento e alimentação PoE</li>
+          </ul>
+        </div>
+
+        <!-- Formato -->
+        <div class="bg-aco-800 p-5 sm:p-6 md:p-7">
+          <div class="mono text-[10px] text-blue-light tracking-[0.2em] uppercase mb-4">Formato</div>
+          <ul class="tech-list space-y-3 text-sm text-aco-200 mb-6">
+            <li>In-company presencial ou remoto</li>
+            <li>Carga adaptada ao nível da equipe</li>
+            <li>Material técnico de apoio</li>
+            <li>Avaliação de desempenho pós-treino</li>
+            <li>Certificação de participação</li>
+          </ul>
+
+          <div class="pt-5 border-t border-aco-600">
+            <div class="mono text-[10px] text-blue-light tracking-[0.2em] uppercase mb-2">Público-alvo</div>
+            <p class="text-sm text-aco-200">Centrais de monitoramento, integradores que querem elevar o nível técnico da equipe e clientes finais com equipe interna de operação.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="reveal mt-8 md:mt-10 flex flex-wrap items-center justify-between gap-4 bg-aco-800 border border-aco-700 rounded p-5 sm:p-6">
+        <div>
+          <div class="font-sans text-lg font-semibold text-white">Quer qualificar a sua equipe?</div>
+          <div class="text-sm text-aco-300 mt-1">Montamos a ementa sob medida para o nível e o escopo da sua operação.</div>
+        </div>
+        <a href="https://wa.me/5548998370848?text=Olá!%20Tenho%20interesse%20em%20Bootcamp%20Técnico%20e%20Operacional."
+           target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 bg-blue-brand hover:bg-blue-dark text-white font-semibold px-6 py-3 rounded transition-all duration-300 shrink-0">
+          Solicitar ementa
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       APLICAÇÕES PRÁTICAS (prova social técnica)
+       ========================================================= -->
+  <section class="py-14 sm:py-20 lg:py-24 bg-aco-800 border-y border-aco-700">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="reveal mb-10 md:mb-14">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="h-px w-8 md:w-10 bg-blue-brand"></div>
+          <span class="mono text-[10px] sm:text-xs text-blue-light tracking-[0.2em] sm:tracking-[0.3em] uppercase">Aplicações</span>
+        </div>
+        <h2 class="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight max-w-3xl">
+          Onde atuamos.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-aco-700 border border-aco-700 rounded overflow-hidden">
+
+        <article class="bg-aco-900 p-5 sm:p-6">
+          <div class="w-11 h-11 rounded bg-blue-brand/10 border border-blue-brand/30 flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
+          </div>
+          <h4 class="font-sans text-base font-bold text-white mb-2">Condomínios</h4>
+          <p class="text-aco-300 text-sm">Perímetro, controle de acesso veicular, portaria remota e integração com centrais de monitoramento.</p>
+        </article>
+
+        <article class="bg-aco-900 p-5 sm:p-6">
+          <div class="w-11 h-11 rounded bg-blue-brand/10 border border-blue-brand/30 flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M2 20h20M4 20V8l8-4 8 4v12M8 12h8M8 16h8"/></svg>
+          </div>
+          <h4 class="font-sans text-base font-bold text-white mb-2">Indústrias</h4>
+          <p class="text-aco-300 text-sm">Compliance, gestão de perdas, controle de perímetro e integração com sistemas de produção.</p>
+        </article>
+
+        <article class="bg-aco-900 p-5 sm:p-6">
+          <div class="w-11 h-11 rounded bg-blue-brand/10 border border-blue-brand/30 flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <h4 class="font-sans text-base font-bold text-white mb-2">Logística & varejo</h4>
+          <p class="text-aco-300 text-sm">Prevenção de perdas, controle de inventário e análise comportamental em lojas e centros logísticos.</p>
+        </article>
+
+        <article class="bg-aco-900 p-5 sm:p-6">
+          <div class="w-11 h-11 rounded bg-blue-brand/10 border border-blue-brand/30 flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M9 3v18"/></svg>
+          </div>
+          <h4 class="font-sans text-base font-bold text-white mb-2">Corporativo</h4>
+          <p class="text-aco-300 text-sm">Edifícios comerciais, data centers e sedes corporativas com controle de acesso e CFTV integrados.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CTA FINAL / CONTATO
+       ========================================================= -->
+  <section id="contato" class="py-14 sm:py-20 lg:py-24 bg-aco-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="reveal mb-10 md:mb-14">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="h-px w-8 md:w-10 bg-blue-brand"></div>
+          <span class="mono text-[10px] sm:text-xs text-blue-light tracking-[0.2em] sm:tracking-[0.3em] uppercase">Contato</span>
+        </div>
+        <h2 class="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight max-w-3xl">
+          Pronto para começar o seu projeto?
+        </h2>
+        <p class="text-aco-300 text-lg mt-5 max-w-2xl">
+          Nossa equipe de engenharia retorna com uma proposta técnica a partir do escopo que você descrever.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-aco-700 border border-aco-700 rounded overflow-hidden">
+
+        <a href="https://wa.me/5548998370848?text=Olá!%20Vim%20pelo%20site%20Soluções%20em%20Segurança."
+           target="_blank" rel="noopener"
+           class="reveal bg-aco-800 hover:bg-aco-700 p-6 sm:p-7 md:p-8 transition-colors duration-300 group">
+          <div class="w-11 h-11 rounded bg-whats/10 border border-whats/30 flex items-center justify-center mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-whats" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div class="mono text-[10px] text-aco-400 tracking-[0.2em] uppercase mb-2">WhatsApp</div>
+          <div class="font-sans text-xl font-bold text-white mb-2 group-hover:text-whats transition-colors">(48) 99837-0848</div>
+          <div class="text-aco-300 text-sm">Resposta técnica em horário comercial</div>
+        </a>
+
+        <a href="mailto:contato@masterss.com.br?subject=Soluções em Segurança — Contato pelo site"
+           class="reveal bg-aco-800 hover:bg-aco-700 p-6 sm:p-7 md:p-8 transition-colors duration-300 group">
+          <div class="w-11 h-11 rounded bg-blue-brand/10 border border-blue-brand/30 flex items-center justify-center mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="mono text-[10px] text-aco-400 tracking-[0.2em] uppercase mb-2">E-mail</div>
+          <div class="font-sans text-xl font-bold text-white mb-2 group-hover:text-blue-light transition-colors break-all">contato@masterss.com.br</div>
+          <div class="text-aco-300 text-sm">Para escopos técnicos detalhados</div>
+        </a>
+
+        <div class="reveal bg-aco-800 p-6 sm:p-7 md:p-8">
+          <div class="w-11 h-11 rounded bg-aco-600 border border-aco-500 flex items-center justify-center mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-aco-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="mono text-[10px] text-aco-400 tracking-[0.2em] uppercase mb-2">Localização</div>
+          <div class="font-sans text-xl font-bold text-white mb-2">Grande Florianópolis</div>
+          <div class="text-aco-300 text-sm">Santa Catarina · Atendimento nacional</div>
+        </div>
+
+      </div>
+
+      <!-- CTA grande -->
+      <div class="reveal mt-8 md:mt-10 text-center">
+        <a href="https://wa.me/5548998370848?text=Olá!%20Gostaria%20de%20conversar%20sobre%20um%20projeto%20de%20segurança%20eletrônica."
+           target="_blank" rel="noopener"
+           class="inline-flex items-center gap-3 bg-blue-brand hover:bg-blue-dark text-white font-semibold text-sm sm:text-base px-6 sm:px-10 py-4 sm:py-5 rounded transition-all duration-300 w-full sm:w-auto justify-center">
+          Iniciar conversa agora
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       RODAPÉ (idêntico ao do index.html)
+       ========================================================= -->
+  <footer class="bg-aco-900 border-t border-aco-700 py-10 sm:py-12 lg:py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 mb-8 sm:mb-10">
+        <div class="sm:col-span-2 md:col-span-2">
+          <div class="flex items-center gap-3 mb-4">
+            <img src="imagens/logo-sem-fundo.png" alt="Master" class="h-12 w-auto filter brightness-110"/>
+            <div class="leading-tight">
+              <div class="font-sans text-xl font-bold text-white">MASTER</div>
+              <div class="mono text-[10px] font-medium text-aco-300 tracking-[0.2em] -mt-0.5">ENGENHARIA APLICADA</div>
+            </div>
+          </div>
+          <p class="text-aco-300 text-sm leading-relaxed max-w-md">
+            Projetos técnicos em Segurança Eletrônica e Sistemas Solares, com assinatura de engenheiros habilitados e certificação dos principais fabricantes do mercado.
+          </p>
+        </div>
+        <div>
+          <div class="mono text-[10px] text-aco-400 tracking-[0.2em] uppercase mb-4">Divisões</div>
+          <ul class="space-y-2 text-sm text-aco-300">
+            <li><a href="seguranca.html" class="hover:text-blue-light transition-colors">Soluções em Segurança</a></li>
+            <li><a href="solar.html"     class="hover:text-green-light transition-colors">Sistemas Solares</a></li>
+            <li><a href="index.html#empresa" class="hover:text-aco-100 transition-colors">A Empresa</a></li>
+            <li><a href="index.html#projetos" class="hover:text-aco-100 transition-colors">Projetos</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="mono text-[10px] text-aco-400 tracking-[0.2em] uppercase mb-4">Contato</div>
+          <ul class="space-y-2 text-sm text-aco-300">
+            <li><a href="https://wa.me/5548998370848" target="_blank" rel="noopener" class="hover:text-aco-100 transition-colors">(48) 99837-0848</a></li>
+            <li><a href="mailto:contato@masterss.com.br" class="hover:text-aco-100 transition-colors break-all">contato@masterss.com.br</a></li>
+            <li>Grande Florianópolis · SC</li>
+            <li>Atendimento nacional</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-aco-700 pt-6 space-y-3">
+        <p class="text-xs text-aco-400 leading-relaxed text-justify max-w-5xl">
+          Todas as informações, projetos técnicos e materiais apresentados neste site são de autoria e propriedade exclusiva da Master. A reprodução, cópia ou uso comercial não autorizado é vedado pela Lei de Direitos Autorais (Lei 9.610/98). Marcas de fabricantes eventualmente referenciadas pertencem aos seus respectivos detentores de direitos.
+        </p>
+        <p class="text-xs text-aco-400">
+          © 2026 Master · Engenharia Aplicada. Todos os direitos reservados.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante WhatsApp -->
+  <a href="https://wa.me/5548998370848?text=Olá!%20Vim%20pelo%20site" target="_blank" rel="noopener" aria-label="WhatsApp"
+     class="pulse-ring fixed bottom-6 right-6 z-40 w-14 h-14 md:w-16 md:h-16 bg-whats hover:bg-green-600 text-white rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-110">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 md:w-7 md:h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  </a>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => { hamburger.classList.toggle('open'); mobileMenu.classList.toggle('open'); });
+    mobileMenu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => { hamburger.classList.remove('open'); mobileMenu.classList.remove('open'); }));
+
+    // Lottie: carrega animação + relógio + pausa por viewport
+    const heroAnim = document.getElementById('hero-anim-seg');
+    const lottieContainer = document.getElementById('lottie-hero-seg');
+    let lottieAnim = null;
+
+    if (lottieContainer && typeof lottie !== 'undefined') {
+      lottieAnim = lottie.loadAnimation({
+        container: lottieContainer,
+        renderer: 'svg',
+        loop: true,
+        autoplay: true,
+        path: 'imagens/animacoes/seguranca.json'
+      });
+      lottieAnim.addEventListener('data_failed', () => {
+        console.error('Erro ao carregar imagens/animacoes/seguranca.json');
+      });
+    }
+
+    if (heroAnim) {
+      // Pausa animação quando sai da viewport
+      const heroObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            if (lottieAnim) lottieAnim.play();
+          } else {
+            if (lottieAnim) lottieAnim.pause();
+          }
+        });
+      }, { threshold: 0.15 });
+      heroObs.observe(heroAnim);
+    }
+
+    const obs = new IntersectionObserver((entries) => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }), { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>
