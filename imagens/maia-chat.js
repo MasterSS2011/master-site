@@ -38,7 +38,7 @@
       online: 'Online agora',
       title: 'Maia · Master',
       subtitle: 'Assistente virtual',
-      footer: 'Powered by IA · Master Engenharia Aplicada',
+      footer: 'IA · Master Engenharia Aplicada · Conversas podem ser armazenadas para melhoria do atendimento',
       whatsappButton: '💬 Falar no WhatsApp',
       typing: 'Maia está digitando...',
       error: 'Erro de conexão. Tenta de novo ou fala no WhatsApp.',
@@ -52,7 +52,7 @@
       online: 'Online now',
       title: 'Maia · Master',
       subtitle: 'Virtual assistant',
-      footer: 'Powered by AI · Master Applied Engineering',
+      footer: 'AI · Master Applied Engineering · Conversations may be stored to improve service',
       whatsappButton: '💬 Chat on WhatsApp',
       typing: 'Maia is typing...',
       error: 'Connection error. Try again or reach out on WhatsApp.',
@@ -187,7 +187,8 @@
     .maia-send svg { width: 15px; height: 15px; }
     .maia-footer {
       background: #F9FAFB; padding: 7px 12px; text-align: center;
-      font-size: 10px; color: #9CA3AF; border-top: 1px solid #F3F4F6; flex-shrink: 0;
+      font-size: 9.5px; color: #9CA3AF; border-top: 1px solid #F3F4F6; flex-shrink: 0;
+      line-height: 1.4;
     }
     .maia-badge {
       position: absolute; top: -4px; right: -4px; background: #EF4444; color: white;
